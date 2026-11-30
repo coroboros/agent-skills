@@ -135,7 +135,7 @@ Phase 2, `--verify-build`, and `--mutation-test` execute the reviewed project's 
 - Always disclose that security review, runtime profiling, and flaky-test detection were not checked.
 - Without an instruction chain, Style may use only repeated neighboring conventions; it must not invent a preference.
 - Unknown repo kinds use the `unknown` axis branches. Inactive Coherence stays visible in the report header.
-- This is read-only unless `--apply-safe` is explicit. Route broader fixes to `/apex -f <saved-report>` or a single finding to `/oneshot`.
+- This is read-only unless `--apply-safe` is explicit. Route broader fixes to `/apex -f <saved-report>`; fix a single finding directly.
 - This is distinct from Anthropic's remote `/ultrareview`; it runs in the current agent session.
 
 ## References

@@ -104,7 +104,7 @@
       "id": 15,
       "name": "non-markdown-from-file-aborts",
       "prompt": "/forge -f requirements.pdf \"plan the requirements\"",
-      "expected_output": "A non-Markdown -f source (.pdf, .docx, audio, video, YouTube) is not read as binary. The skill stops and instructs the user to pre-process with `/markitdown -s <path>` and pass the saved Markdown path, rather than guessing at the contents.",
+      "expected_output": "A non-Markdown -f source (.pdf, .docx, audio, video, YouTube) is not read as binary. The skill stops and instructs the user to convert it to Markdown first and pass the saved Markdown path, rather than guessing at the contents.",
       "files": []
     },
     {

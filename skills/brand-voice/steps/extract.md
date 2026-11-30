@@ -21,7 +21,7 @@ Ingest one or more sources, synthesise the canonical voice doc, write to disk.
 
 | Flag | Meaning |
 |------|---------|
-| `-u <url>` | URL source — `WebFetch` direct, fallback to `/markitdown -s <url>` |
+| `-u <url>` | URL source — `WebFetch` direct, then a Markdown conversion with an available tool when the page is binary |
 | `-n <id\|url>` | Notion page — the Notion MCP fetch tool; no MCP: export the page to Markdown and pass `-d` (authority: `references/source-resolution.md`) |
 | `-d <dir>` | Directory of MD files — `Glob`, then aggregate |
 | `-f <file>` | Single MD/MDX/TXT file — `Read` direct |

@@ -218,7 +218,7 @@ The four flags compose orthogonally — the orchestrator runs each independently
 |-------------|----------|
 | `--verify-build --mutation-test` | Mutation tests publish their independently manifested Tests-axis stream; build verification runs Phase 3.5. Different phases, no interaction. |
 | `--verify-build --reconcile @auto` | Build verification runs once in Phase 3.5 whenever requested; Intent axis runs the derivation sub-mode in Phase 3. The gate does not alter individual finding confidence. |
-| `--mutation-test --apply-safe` | Mutation findings surface in the report's Tests-axis section; `--apply-safe` writers run after synthesis. The writers do not modify code-under-test in response to mutation findings — that belongs to a follow-up fix pass via `/apex` or `/oneshot`. |
+| `--mutation-test --apply-safe` | Mutation findings surface in the report's Tests-axis section; `--apply-safe` writers run after synthesis. The writers do not modify code-under-test in response to mutation findings — that belongs to a follow-up fix pass via `/apex` or a direct fix. |
 | `--verify-build --mutation-test --reconcile @auto --apply-safe` | Full opt-in stack. Phase 2 extended (mutation), Phase 3 enriched (reconcile derivation), Phase 3.5 active (build verification), post-synthesis writers gated by confirmation. |
 
 **Without a flag, its feature is off** — load-bearing default. The orchestrator never calls `run_build_verify.py`, `run_mutation.py`, `derivation/run.py`, or the `apply_safe/` writers unless its flag is set.

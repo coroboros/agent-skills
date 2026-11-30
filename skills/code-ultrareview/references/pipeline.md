@@ -65,4 +65,4 @@ An unknown repo kind uses each axis's `unknown` branch. Inactive Coherence remai
 
 Read `ultra-execution.md` before using an opt-in flag. Mutation findings feed Tests through their own run manifest; `--verify-build` adds the canonical test gate before validation; `--reconcile` adds resolved claims only to Intent; `--apply-safe` runs its three confirmed writers after synthesis. Without the flag, the feature is off.
 
-After a saved report, route a structured fix pass to `/apex -f <absolute-report-path>` or a single finding to `/oneshot "<finding>"`.
+After a saved report, route a structured fix pass to `/apex -f <absolute-report-path>`; fix a single finding directly.

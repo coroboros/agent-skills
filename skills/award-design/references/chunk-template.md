@@ -1,6 +1,6 @@
 # Chunk template — the ladder's unit of work
 
-A chunk is one executor run: award-design fills the form into the design_plan under `LADDER:`, frontend-dev implements it and writes Report back into the row. A calling process such as `/apex` or `/ultrapex` owns sequencing; an already authorized executor can run the self-contained prompt if the builder skill is unavailable. The final visual-review row returns to award-design's read-only review. The DESIGN.md is the grammar; a build chunk implements and verifies one slice of it. A DESIGN.md rule with no chunk that implements *and* verifies it does not exist.
+A chunk is one executor run: award-design fills the form into the design_plan under `LADDER:`, frontend-dev implements it and writes Report back into the row. A calling process such as `/apex` owns sequencing; an already authorized executor can run the self-contained prompt if the builder skill is unavailable. The final visual-review row returns to award-design's read-only review. The DESIGN.md is the grammar; a build chunk implements and verifies one slice of it. A DESIGN.md rule with no chunk that implements *and* verifies it does not exist.
 
 Resolve `<skill root>` through the host's installed award-design entry and pass that location with the chunk. `references/`, `scripts/` and `assets/` below belong to that root, not the project or frontend-dev installation. If a referenced resource is unavailable, report the exact gap; never guess a sibling path or replace its evidence with a pass.
 

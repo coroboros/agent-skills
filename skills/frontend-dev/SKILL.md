@@ -1,7 +1,7 @@
 ---
 name: frontend-dev
 description: Build and improve frontend pages, dashboards, forms and components, including award-design's committed build chunks. Use for implementation, everyday UI design and scoped visual changes. Preserve DESIGN.md and chunk boundaries; validate the affected surface and applicable states. Award-level visual direction and review belong to award-design; single-token edits to design-system.
-when_to_use: When the user asks to implement frontend work, add a page, build a dashboard or settings screen, design a form or component, a quick landing, or improve existing UI. A supplied design-plan ladder chunk runs here as written, including award-level work. A DESIGN.md makes its tokens law. An award-winning, premium, signature, new identity or redesign brief on a public site needs /award-design direction before implementation returns here; dashboards and internal tools stay here at any ambition. Single-token change goes to /design-system. Empty directory uses /scaffold first, then returns here.
+when_to_use: When the user asks to implement frontend work, add a page, build a dashboard or settings screen, design a form or component, a quick landing, or improve existing UI. A supplied design-plan ladder chunk runs here as written, including award-level work. A DESIGN.md makes its tokens law. An award-winning, premium, signature, new identity or redesign brief on a public site needs /award-design direction before implementation returns here; dashboards and internal tools stay here at any ambition. Single-token change goes to /design-system.
 argument-hint: "<what to build or improve>"
 license: MIT
 compatibility: "Requires project file access and the project's build tools. Rendered verification requires an interactive browser through its documented host adapter. Missing browser or gate capabilities remain explicit verification gaps."
@@ -66,9 +66,9 @@ An explicit full-ladder build executes its authorized build rows sequentially un
 - The brief needs new direction at an "award-winning", "premium", "signature", new visual identity, uplift or redesign ceiling on a landing, portfolio, product or marketing site → load `/award-design` for direction when installed. A committed build chunk stays here. The task owner returns implementation to this builder, then requests the director's visual review; a direction-only request ends at direction. If the director is absent, report the missing award workflow and deliver independently useful authorized work with the unmet requirement explicit. A dashboard or internal tool stays here at any ambition.
 - A single-token change (one color, one radius) → load and execute `/design-system`; do not stop at a textual referral.
 - No `DESIGN.md` is authored here — `/award-design` writes one; `/design-system init` is the bare fallback when that lane is not run.
-- An empty directory → execute `/scaffold` when installed, then return here. Otherwise use the requested stack and its official scaffold after checking project instructions and current docs; state routine defaults. Ask only if a consequential stack or deployment choice is missing.
+- An empty directory → use the requested stack and its official scaffold after checking project instructions and current docs; state routine defaults. Ask only if a consequential stack or deployment choice is missing.
 - A mixed request's backend, data, and infra parts are normal engineering — the floors govern only the visible surface.
-- Under `/oneshot`, `/apex`, or `/ultrapex`, the process skill owns the workflow; this skill owns the visual floor.
+- Under `/apex`, the process skill owns the workflow; this skill owns the visual floor.
 
 ## The commit ritual — five lines before any code
 

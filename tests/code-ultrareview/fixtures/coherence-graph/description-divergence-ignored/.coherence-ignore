@@ -1,3 +1,0 @@
-description:
-  ignore_pairs:
-    - package.json:marketplace.json

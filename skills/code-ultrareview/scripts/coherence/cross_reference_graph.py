@@ -37,7 +37,7 @@ KNOWN_EXTERNALS = {
     "goal", "loop",
     # Anthropic built-in review / sibling skill pointers
     "ultrareview", "security-review", "find-docs", "review", "simplify",
-    "modernize", "oneshot",
+    "modernize",
     # Anthropic-published skills
     "canvas-design", "skill-creator", "code-reviewer",
 }

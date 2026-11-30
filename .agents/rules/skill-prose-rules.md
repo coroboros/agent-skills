@@ -1,6 +1,6 @@
 # Skill Prose Rules
 
-Canonical writing rules embedded verbatim in every prose-emitting skill in this repo. Skills must carry the *Canonical block* (below) inside their SKILL.md so the rules travel on independent install — plugins cannot reference files outside their own directory, so each skill bundles its own copy. The `tests/_meta/test_skill_writing_rules.py` test enforces byte-level parity across declared skills; the `scripts/sync_writing_rules.py` script propagates canonical changes.
+Canonical writing rules embedded verbatim in every prose-emitting skill in this repo. Skills must carry the *Canonical block* (below) inside their SKILL.md so the rules travel on independent install — plugins cannot reference files outside their own directory, so each skill bundles its own copy. The `scripts/sync_writing_rules.py` script propagates canonical changes.
 
 ## Canonical block
 
@@ -29,29 +29,20 @@ The canonical block's `/humanize-en` line governs prose a skill *emits* (the doc
 
 ## Declared prose-emitting skills
 
-The sync script and the parity test read this list:
+The sync script reads this list:
 
-- agent-creator
 - apex
-- ultrapex
 - award-design
 - brand-voice
-- claude-md
 - code-ultrareview
 - forge
 - frontend-dev
-- oneshot
 - suno-produce
 - write-clear-readme
 
 ## Excluded skills (with reason)
 
 - `humanize-en` — IS the scrubber; circular dependency.
-- `audio-loop` — tooling skill emitting short status reports, not prose artifacts.
-- `video-loop` — tooling skill emitting short status reports, not prose artifacts.
-- `markitdown` — tooling skill emitting short status reports, not prose artifacts.
-- `download-media` — tooling skill emitting short status reports, not prose artifacts.
-- `scaffold` — tooling skill emitting short status reports, not prose artifacts.
 - `design-system` — tooling skill emitting short status reports, not prose artifacts.
 - `notion` — tooling skill routing to MCP/CLI and emitting short status reports, not prose artifacts.
 
@@ -59,6 +50,6 @@ The sync script and the parity test read this list:
 
 - Insert the Canonical block (markers included) immediately after the SKILL.md H1 title. With the adversarial-verification, execution-discipline, and label-hygiene blocks also present, the natural order — produced by `scripts/sync_writing_rules.py` — places writing-rules last of the four.
 - Skill-specific style additions (e.g., `write-clear-readme`'s "Headings as questions or commands") live in a separate `## <Subject>-specific style` section adjacent to the canonical block (e.g. `## README-specific style` in `write-clear-readme`).
-- The HTML-comment markers must remain unchanged — they are the extraction contract for `scripts/sync_writing_rules.py` and `tests/_meta/test_skill_writing_rules.py`.
+- The HTML-comment markers must remain unchanged — they are the extraction contract for `scripts/sync_writing_rules.py`.
 - Never inject brand-voice paths or maintainer-specific paths into the canonical block — that would leak per-author config into public artifacts.
 - Run `scripts/sync_writing_rules.py` after editing this file to propagate changes.

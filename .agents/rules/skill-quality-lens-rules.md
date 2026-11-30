@@ -1,6 +1,6 @@
 # Skill Quality Lens
 
-Canonical review instrument for the implementation workflows. Each declared skill carries a byte-identical copy at `references/quality-lens.md`, so the lens travels on independent install and loads only when a step needs it. The `tests/_meta/test_skill_writing_rules.py` test enforces parity; the `scripts/sync_writing_rules.py` script writes the copies.
+Canonical review instrument for the implementation workflows. Each declared skill carries a byte-identical copy at `references/quality-lens.md`, so the lens travels on independent install and loads only when a step needs it. The `scripts/sync_writing_rules.py` script writes the copies.
 
 ## Canonical block
 
@@ -117,36 +117,27 @@ A verification reviewer (skeptic, refuter) reports defects with a precise locati
 
 ## Declared quality-lens skills
 
-The sync script and the parity test read this list:
+The sync script reads this list:
 
 - apex
-- ultrapex
-- oneshot
 
 Scope rule — process skills that own an implementation workflow end to end. Skills that implement under one of them inherit the lens from the process skill.
 
 ## Excluded skills (with reason)
 
-- frontend-dev — owns the visual floor; when it builds under `/oneshot`, `/apex` or `/ultrapex`, the process skill carries the lens.
+- frontend-dev — owns the visual floor; when it builds under `/apex`, the process skill carries the lens.
 - award-design — directs the design and reviews the rendered result; frontend-dev builds under a process skill.
 - code-ultrareview — user-invoked review with its own simplification axis and severity model.
 - forge — thinking-only; never implements.
-- agent-creator — owns agent configuration and its validation.
 - design-system — owns design tokens and their checks.
-- claude-md — owns Claude instructions and their validation.
 - brand-voice — owns voice extraction and validation.
 - write-clear-readme — owns README structure, links and rendering checks.
 - suno-produce — owns music prompts and their validation.
-- scaffold — runs a fixed bootstrap and emits a short status report.
-- markitdown — wraps a converter CLI and emits a short status report.
-- download-media — wraps a downloader CLI and emits a short status report.
 - notion — routes to MCP/CLI and emits a short status report.
-- audio-loop — media tooling emitting short status reports.
-- video-loop — media tooling emitting short status reports.
 - humanize-en — text scrubber; different scope entirely.
 
 ## Rules for skill authors
 
 - Edit the lens here, then run `scripts/sync_writing_rules.py`; never edit a skill's copy directly.
 - Reference it from each declared skill as `references/quality-lens.md` at the checkpoints that apply it.
-- Keep the HTML-comment markers unchanged — they are the extraction contract for the sync script and the parity test.
+- Keep the HTML-comment markers unchanged — they are the extraction contract for the sync script.

@@ -14,7 +14,7 @@ Lock the craft layer; derive the framework from the archetype; adapt to existing
 - **Framework by register**: Astro for content/perf registers (Minimalist, Editorial, Corporate-Luxury, Bento and reading-first Experimental) — zero JS by default keeps the critical path lean; TanStack Start (React on Vite + Nitro) for committed motion/3D registers (Immersive, Experimental, Bold, Spatial-Organic) — React Three Fiber and Motion are native there. Motion's React APIs and R3F belong to React components, including an existing React project; non-React surfaces use CSS or an appropriate vanilla engine. Follow the committed project architecture.
 - **Existing project's stack wins** — adapt, never migrate. For a new project, a content archetype whose signature needs sustained interactive 3D may choose the TanStack path instead of the content default.
 - **Pin** the TanStack Start version — resolve the current release line before scaffolding (`external-truth.md`'s ladder; `stack-facts.md` holds the row and says why it is not carried as a number). Vite-path replacements for `next/*`: fonts via Fontsource / unplugin-fonts, images via vite-imagetools / unpic or a host image loader.
-- **Host orthogonal** via Nitro (40+ deploy presets). `/scaffold` is one optional Cloudflare deploy preset, never assumed.
+- **Host orthogonal** via Nitro (40+ deploy presets).
 
 ## Typography Systems
 

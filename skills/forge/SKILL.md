@@ -1,7 +1,7 @@
 ---
 name: forge
 description: Research a consequential decision, compare approaches or prepare an implementation plan before code. Use for should we, compare, think through, plan, decompose or create issues requests. Produces a Decision or an apex-ready Spec with natural workstreams. Planning-only ends at the artifact; an existing build mandate continues through the implementation owner.
-when_to_use: When a non-trivial task needs research, option-weighing, or decomposition before building. After a rough idea when the direction or the work's shape is still open. When the user asks to explore, compare, evaluate, plan, break down, or create issues for a feature. Skip for clearly self-contained work where the approach is settled — go straight to /ultrapex for adaptive delivery or /apex for staged delivery; skip for tiny one-file changes — use /oneshot. Never for implementation.
+when_to_use: When a non-trivial task needs research, option-weighing, or decomposition before building. After a rough idea when the direction or the work's shape is still open. When the user asks to explore, compare, evaluate, plan, break down, or create issues for a feature. Skip for clearly self-contained work where the approach is settled — go straight to /apex; skip for tiny one-file changes. Never for implementation.
 argument-hint: "[-s] [-f <path>] [-i] [-a] [-e] <question or idea>"
 license: MIT
 compatibility: "Requires access to the relevant project and research sources. Bash and Python 3.10+ support saved-artifact validation; issue operations require authenticated gh. Delegation follows host capabilities, with a less independent sequential review when unavailable."
@@ -52,7 +52,7 @@ Research the question, challenge competing approaches, and emit one decision or 
 | `-i` / `--issues` | `-I` / `--no-issues` | Create GitHub issues from the workstreams (implies `-s`) |
 | `-a` / `--auto` | `-A` / `--no-auto` | Decide everything reasonable, skip Q&A, assume on forks (headless) |
 | `-e` / `--economy` | `-E` / `--no-economy` | No subagents — direct tools only |
-| `-f <path>` / `--from <path>` | — | Prior context — file, GitHub issue (`#N`), or URL as foundational input. Non-Markdown sources (PDF, DOCX, PPTX, audio, YouTube) → pre-process with `/markitdown -s` and pass the saved path |
+| `-f <path>` / `--from <path>` | — | Prior context — file, GitHub issue (`#N`), or URL as foundational input. Non-Markdown sources (PDF, DOCX, PPTX, audio, YouTube) → convert them to Markdown first and pass the saved path |
 
 Lowercase enables, uppercase disables. All flags default OFF. Flags are removed from input; remainder becomes `{idea}`. Output saved to `~/.agents/output/{project}/forge/forge-{slug}.md`, where `{project}` is the kebab-cased basename of the git toplevel (else cwd) and `{slug}` is a kebab of `{idea}` (≤5 words).
 

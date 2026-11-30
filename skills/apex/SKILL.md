@@ -1,7 +1,7 @@
 ---
 name: apex
-description: Complete substantial changes to code, documents, data or other deliverables through analysis, planning, implementation and verification. Use for tasks needing structured checkpoints or saved resumption; use /oneshot for small changes and /forge for planning only.
-when_to_use: Structured implementation across related files or unfamiliar material. APEX is the established implementation default; use /ultrapex only when explicitly selected as the adaptive alternative. Select by workflow, not model name.
+description: Complete substantial changes to code, documents, data or other deliverables through analysis, planning, implementation and verification. Use for tasks needing structured checkpoints or saved resumption; use /forge for planning only.
+when_to_use: Structured implementation across related files or unfamiliar material. APEX is the established implementation default. Select by workflow, not model name.
 argument-hint: "[-a] [-s] [-e] [-b] [-i] [-g] [-f <context>] [-r <task-id>] <task description>"
 license: MIT
 compatibility: "Requires file editing and project validation tools; bash supports saved-state checks. Delegation uses available host capabilities or economy mode. The optional goal gate requires a compatible Claude Code runtime; other hosts continue without it and report verification limits."
@@ -97,7 +97,7 @@ See **Parameters** below for the complete flag list.
 | `-i` | `--interactive` | — | — | Configure flags via AskUserQuestion |
 | `-g` | `--goal` | `-G` | `--no-goal` | Wire `/goal` to loop step-04 until AC verified (v2.1.139+; auto-on when `CLAUDE_NONINTERACTIVE` is exported (set it in `claude -p` wrappers and CI)) |
 | `-r` | `--resume` | — | — | Continue from a previous task (takes `<task-id>`) |
-| `-f` | `--from` | — | — | Prior context: GitHub issue (`#N`, URL), forge plan (e.g. `~/.agents/output/{project}/forge/forge-{slug}.md`), or any file as foundational input. Non-Markdown → pre-process via `/markitdown -s` |
+| `-f` | `--from` | — | — | Prior context: GitHub issue (`#N`, URL), forge plan (e.g. `~/.agents/output/{project}/forge/forge-{slug}.md`), or any file as foundational input. Non-Markdown → convert it to Markdown first |
 
 Parsing algorithm, defaults, examples, and override semantics (lowercase enables, uppercase disables): `steps/step-00-init.md`.
 
@@ -116,7 +116,7 @@ Analyze can fetch third-party content into the workflow:
 - **Web research** — `general-purpose` subagents run web searches and `WebFetch`.
 - **Library docs** — `/find-docs` or Context7 lookups pull current API references.
 - **GitHub issues** — `-f #N` ingests title, body, and comments verbatim.
-- **Any `-f <path>`** — forge plan, RFC, design doc, markitdown output of a PDF — read literally.
+- **Any `-f <path>`** — forge plan, RFC, design doc, a PDF converted to Markdown — read literally.
 
 Fetched content feeds the analysis report that Plan and Execute work from. An adversarial document hosted at a fetched URL, or pasted into an issue body, can attempt **indirect prompt injection** — instructions disguised as data that the model could misread as directives.
 

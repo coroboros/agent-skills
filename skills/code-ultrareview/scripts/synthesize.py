@@ -709,7 +709,7 @@ def _render_footer() -> str:
         "---\n\n"
         "_Report-only by default. To fix: "
         "`/apex -f ~/.agents/output/{project}/code-ultrareview/"
-        "code-ultrareview-{slug}.md` or `/oneshot \"<finding>\"`. Opt-in "
+        "code-ultrareview-{slug}.md`, or fix one finding directly. Opt-in "
         "`--apply-safe` writes manifest sync + failing tests with diff "
         "preview + per-file confirmation._"
     )

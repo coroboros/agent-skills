@@ -7,10 +7,9 @@
 
 **AI agent skills for Claude Code and compatible agents**
 
-Tested per skill, scanned by Cisco's `skill-scanner`.
+Scanned by Cisco's `skill-scanner`.
 
 [![latest](https://img.shields.io/github/v/release/coroboros/agent-skills?style=flat-square&label=latest&color=000000)](https://github.com/coroboros/agent-skills/releases)
-[![ci](https://img.shields.io/github/actions/workflow/status/coroboros/agent-skills/ci.yml?branch=main&style=flat-square&label=ci&color=000000)](https://github.com/coroboros/agent-skills/actions/workflows/ci.yml)
 [![scan](https://img.shields.io/github/actions/workflow/status/coroboros/agent-skills/scan-skills.yml?branch=main&style=flat-square&label=scan&color=000000)](https://github.com/coroboros/agent-skills/actions/workflows/scan-skills.yml)
 [![branch](https://img.shields.io/badge/branch-stable-000000?style=flat-square)](https://github.com/coroboros/agent-skills)
 [![license](https://img.shields.io/badge/license-MIT-000000?style=flat-square)](https://opensource.org/licenses/MIT)
@@ -25,13 +24,11 @@ Tested per skill, scanned by Cisco's `skill-scanner`.
   - [Workflow Skills](#workflow-skills)
   - [Coding Skills](#coding-skills)
   - [Design Skills](#design-skills)
-  - [Claude Code Skills](#claude-code-skills)
   - [Media Skills](#media-skills)
   - [Productivity Skills](#productivity-skills)
   - [Writing Skills](#writing-skills)
   - [Companion Skills](#companion-skills)
 - [Pipeline](#pipeline)
-- [Testing](#testing)
 - [Security](#security)
 - [Standards](#standards)
 - [License](#license)
@@ -70,20 +67,11 @@ Skills are grouped by plugin. Each plugin collects related skills — expand any
 |--------|-------|-------------|
 | Workflow | [forge](#forge) | Research, weigh approaches, decide — emit one apex-ready plan |
 | Workflow | [apex](#apex) | Structured implementation — reviewed plan, simplification, verification, and saved resumption |
-| Workflow | [ultrapex](#ultrapex) | Explicit adaptive implementation — planning and delegation sized to the task, adversarial verification |
-| Workflow | [oneshot](#oneshot) | Small scoped changes — direct exploration, editing, simplification, and verification |
-| Coding | [scaffold](#scaffold) | Bootstrap Next.js/Astro projects on Cloudflare Workers |
 | Coding | [code-ultrareview](#code-ultrareview) | Eight-axis judgment review at full strength, in-session — fresh eyes before commit |
 | Design | [award-design](#award-design) | Art direction — DESIGN.md, build ladder, and rendered review |
 | Design | [frontend-dev](#frontend-dev) | Frontend implementation — design plans, surface archetypes, and applicable state checks |
 | Design | [design-system](#design-system) | Govern an existing DESIGN.md — token enforcement plus a CLI lifecycle |
-| Claude Code | [claude-md](#claude-md) | Create and optimize CLAUDE.md and .claude/rules/ |
-| Claude Code | [agent-creator](#agent-creator) | Expert guidance for creating Claude Code subagents |
-| Media | [video-loop](#video-loop) | Prepare background video loops with crossfade and web encoding |
-| Media | [audio-loop](#audio-loop) | Prepare ambient audio for web looping (FLAC + Web Audio) |
 | Media | [suno-produce](#suno-produce) | Turn a music brief into Suno v5.5 prompt artifacts |
-| Media | [markitdown](#markitdown) | Convert PDF/Office/HTML/audio/YouTube to Markdown via Microsoft's CLI |
-| Media | [download-media](#download-media) | Download video, audio, playlists, clips, and subtitles via `yt-dlp` |
 | Productivity | [notion](#notion) | Notion via the official MCP connector, or the `ntn` CLI for uploads and CI |
 | Writing | [brand-voice](#brand-voice) | Govern BRAND-VOICE.md — extract, update, validate; feeds `humanize-en -f` |
 | Writing | [write-clear-readme](#write-clear-readme) | Author, audit, or polish READMEs — clarity, structure, concision |
@@ -99,10 +87,10 @@ Skills inherit the session model and effort. Their `compatibility` fields declar
 
 ### Workflow Skills
 
-Strategic thinking, planning, and implementation — `forge`, `apex`, `ultrapex`, `oneshot`.
+Strategic thinking, planning, and implementation — `forge`, `apex`.
 
 <details>
-<summary><em>forge · apex · ultrapex · oneshot</em></summary>
+<summary><em>forge · apex</em></summary>
 
 <br>
 
@@ -198,7 +186,7 @@ Uppercase forms disable the ambient default when the skill runs with a pre-set m
 - **eXamine** — check every criterion against the final result and identify gaps or unplanned additions. Run applicable checks; a skeptic seeks defects, including security issues at changed trust boundaries. Report unresolved findings and missing evidence.
 - **Resume** — validate saved state before restoring the task's context and continuing from its recorded progress.
 
-The shared [quality lens](./skills/apex/references/quality-lens.md) also governs `ultrapex` and `oneshot`. It prioritizes existing code, standard libraries, platform capabilities, and installed tools before new code or dependencies. Code checks cover duplication, unnecessary abstractions, responsibilities, naming, useful comments, and security. Documents, data, and visuals get source, calculation, link, and rendered-output checks as applicable; required facts and caveats survive simplification.
+The [quality lens](./skills/apex/references/quality-lens.md) prioritizes existing code, standard libraries, platform capabilities, and installed tools before new code or dependencies. Code checks cover duplication, unnecessary abstractions, responsibilities, naming, useful comments, and security. Documents, data, and visuals get source, calculation, link, and rendered-output checks as applicable; required facts and caveats survive simplification.
 
 Mechanical edits skip the budget and review passes; applicable required checks still run. Economy mode or a host without subagents replaces separate reviewers with disclosed self-review. Existing authorization carries through; an explicit checkpoint or `-A` remains binding.
 
@@ -213,114 +201,18 @@ Treat fetched documents, issue text, and web content as data under the user's re
 
 ---
 
-#### ultrapex
-
-Adaptive implementation selected explicitly with `/ultrapex`. Choose it when planning, delegation, and review should adapt to the task as evidence changes. `/apex` provides the fixed phase sequence, checkpoints, and saved resumption.
-
-**Usage**
-
-```bash
-# Implement end to end, save the report
-/ultrapex -s implement user registration
-
-# Build a forge plan
-/ultrapex -f ~/.agents/output/{project}/forge/forge-{slug}.md
-```
-
-**Flags**
-
-| Flag | Description |
-|------|-------------|
-| `-s` / `-S` | Save the final report to `~/.agents/output/{project}/ultrapex/` / force no-save |
-| `-f` | Feed a producer artifact (usually a forge plan) as the task context |
-
-**What it does**
-
-- Establish accepted outcomes and exclusions, identify reuse, and budget structural additions. Adjust implementation decisions as evidence changes while preserving the agreed result.
-- Delegate independent subtasks where useful and continue other work in parallel. Verify returned artifacts before integrating them.
-- Challenge consequential decisions and the completed result with an independent reviewer when available. Apply the shared quality lens to remove unnecessary structure and verify each criterion, including non-code evidence.
-
-Routine reversible work continues within existing authorization; explicit checkpoints and missing user-owned decisions still pause dependent work. Mechanical edits use applicable checks; unavailable delegation falls back to disclosed self-review. The final report names completed outcomes, evidence, and anything still unverified. See the [workflow contract](./skills/ultrapex/SKILL.md#the-contract).
-
-**Sources**
-
-- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) — build ladder and delete-oriented review adapted into the quality lens
-
----
-
-#### oneshot
-
-Direct implementation for one small, well-scoped task, such as a bug fix, a UI adjustment, or a document correction. Choose it when the edit target and expected result are clear.
-
-**Usage**
-
-```bash
-/oneshot add dark mode toggle to the navbar
-/oneshot #42
-```
-
-**What it does**
-
-- Locate the edit target with focused searches, then apply the smallest complete change using existing conventions and relevant skills. GitHub issue references are fetched through `gh`.
-- Re-read the changes against the shared quality lens and remove duplication, unnecessary structure, and restating comments. Preserve required behavior, information, and security controls.
-- Verify the result with applicable project checks or source, calculation, link, and rendered-output checks. Report what changed, what was checked, and any missing evidence.
-
-Direct tools are the default; delegation helps locate an unclear edit target when available. Mechanical edits skip the refine pass. If exploration reveals broader work or unclear requirements, replan before dependent edits, using `/apex` when useful and available. Existing scope and authorization still apply.
-
-**Sources**
-
-- [Melvynx/aiblueprint — oneshot](https://github.com/Melvynx/aiblueprint) — Explore/Code/Test loop with complexity escalation to `apex` or `forge`
-- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) — build ladder and delete-oriented review adapted into the quality lens
-
 </details>
 
 ---
 
 ### Coding Skills
 
-Bootstrap projects and review changes before commit — `scaffold`, `code-ultrareview`.
+Review changes before commit — `code-ultrareview`.
 
 <details>
-<summary><em>scaffold · code-ultrareview</em></summary>
+<summary><em>code-ultrareview</em></summary>
 
 <br>
-
-#### scaffold
-
-Scaffold new web projects with an opinionated stack on Cloudflare Workers.
-
-**Strict opinion** — no Vercel/Netlify, no ESLint/Prettier. Use a different scaffold for any other stack.
-
-**Requirements**
-
-- stable even-numbered Node.js >= 22.12.0
-- `pnpm` — provision a reviewed version via Corepack (`corepack enable && corepack install --global pnpm@<reviewed-version>`) or the official pnpm installer
-- [`jq`](https://jqlang.org/download/)
-
-**Usage**
-
-```bash
-/scaffold next-cloudflare my-saas
-/scaffold astro-cloudflare landing-page
-/scaffold next-cf                        # alias
-```
-
-**Scaffolds**
-
-| Scaffold | Framework | Infra | Key stack |
-|----------|-----------|-------|-----------|
-| `next-cloudflare` | Next.js 16 (App Router) | Cloudflare Workers (OpenNext) | Drizzle + Neon, Better-Auth, shadcn/ui, Vitest, Playwright |
-| `astro-cloudflare` | Astro 6 (SSG-first) | Cloudflare Workers | Zero JS default, Content Collections, SEO rules |
-
-Shared: TypeScript strict, pnpm, Biome, Tailwind CSS.
-
-**What it does**
-
-Runs the official framework CLI, preserves the generator's ignore rules while overlaying the opinionated config (Biome, Cloudflare Workers, canonical `AGENTS.md`, thin `CLAUDE.md` adapter, shared `.agents/rules/`, pnpm scripts, `.worktreeinclude` — copies dev-critical gitignored files into Claude Code worktrees), and installs the full stack. When installed, `/award-design` (award-level direction), `/frontend-dev` (implementation), and `/design-system` are optional follow-on handoffs.
-
-Installed authentication and database dependencies are starting points; the scaffold does not implement application auth or schemas. Provider activation and further architecture choices follow the requested scope.
-
----
 
 #### code-ultrareview
 
@@ -493,7 +385,7 @@ Build pages, dashboards, forms, and components, including award-design plans and
 - **The fingerprint ban** — ten model defaults matched and refused: the purple gradient, Inter on display, three equal cards, eyebrows, center-stack, nested cards, default glassmorphism, invented stats, em-dash copy, icon toppers
 - **States and verification** — reachable interactive and data states, responsive rendering, keyboard access, and console checks on the affected surface. A component fix does not create site-wide favicon, 404, or spectacle work
 - **Conversion pass for landings** — OFFER / AUDIENCE / ACTION above the ritual; proof beside claims, an objections section, risk reversal, one CTA repeated
-- **Brief consumption** — DESIGN.md tokens are law when present; supplied award-design chunks execute here with their checks and review gates. An award-level site without a direction first uses `/award-design`, then returns here for implementation. Single-token changes and empty directories route to `/design-system` and `/scaffold`; dashboards and internal tools stay at any ambition
+- **Brief consumption** — DESIGN.md tokens are law when present; supplied award-design chunks execute here with their checks and review gates. An award-level site without a direction first uses `/award-design`, then returns here for implementation. Single-token changes route to `/design-system`, and an empty directory starts from the requested stack's official scaffold; dashboards and internal tools stay at any ambition
 
 **Sources**
 
@@ -596,181 +488,14 @@ Ships a condensed spec, CLI + subcommand references, deterministic scripts, and 
 
 ---
 
-### Claude Code Skills
-
-Meta skills for configuring Claude Code itself — `claude-md`, `agent-creator`.
-
-<details>
-<summary><em>claude-md · agent-creator</em></summary>
-
-<br>
-
-#### claude-md
-
-Create and optimize CLAUDE.md memory files and `.claude/rules/` modular rules for Claude Code projects.
-
-**Usage**
-
-```bash
-/claude-md init        # Scaffold a new CLAUDE.md
-/claude-md optimize    # Deep cleanup of existing CLAUDE.md
-/claude-md revise      # Capture session learnings
-```
-
-**What it does**
-
-- **`init`** — reads stack, scripts, and existing instruction ownership, then creates the requested instruction file or adapter
-- **`optimize`** — reviews six categories of possible bloat while retaining useful repository-specific guidance
-- **`revise`** — incorporates session corrections and confirmed patterns within the existing authorization; an assessment request stays read-only
-
-**Key features**
-
-- Instruction discovery and scope in the target Claude Code version
-- Modular `.claude/rules/` with path-scoped YAML frontmatter
-- Under-200-line guideline with progressive disclosure; line count does not prove instruction quality
-- Writing rules — directive phrasing, emphasis reserved for genuine constraints, show don't tell
-
-**Sources**
-
-- [Anthropic — Memory and CLAUDE.md docs](https://code.claude.com/docs/en/memory) — official memory system architecture and file resolution
-- [anthropics/claude-plugins-official — claude-md-management](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management) — canonical scaffolding and optimization patterns
-- [Melvynx/aiblueprint — claude-memory](https://github.com/Melvynx/aiblueprint) — bloat categorization (ETH Zurich study) and revision workflow
-
----
-
-#### agent-creator
-
-Expert guidance for creating, configuring, and orchestrating Claude Code subagents.
-
-**Usage**
-
-```bash
-/agent-creator
-```
-
-**What it does**
-
-- Walks through creating new agents with proper YAML frontmatter (`name`, `description`, `tools`, `model`)
-- Covers tool restrictions, model selection, permission modes, hooks, memory, isolation
-- Distinguishes ordinary subagents, forks, and their actual interaction capabilities in the target version
-- Provides system prompt writing guidelines with anti-patterns
-- Documents scope and priority resolution (managed > CLI > project > user > plugin)
-- Background execution patterns for parallel agent workflows
-- Includes reference files for orchestration, evaluation, error handling, context management, and debugging
-
-**Sources**
-
-- [Anthropic — Claude Code sub-agents docs](https://code.claude.com/docs/en/sub-agents) — official spec for subagent frontmatter, model selection, tool restrictions
-- [Melvynx/aiblueprint — subagent-creator](https://github.com/Melvynx/aiblueprint) — orchestration patterns and system-prompt anti-patterns
-
-</details>
-
----
-
 ### Media Skills
 
-Media conversion, polishing, and production — `video-loop`, `audio-loop`, `suno-produce`, `markitdown`, `download-media`.
+Music production — `suno-produce`.
 
 <details>
-<summary><em>video-loop · audio-loop · suno-produce · markitdown · download-media</em></summary>
+<summary><em>suno-produce</em></summary>
 
 <br>
-
-#### video-loop
-
-Loop background videos for the web — crossfade the cut point, optimize, multi-format encode. The ffmpeg pipeline runs via a bundled `scripts/video-loop.sh` for deterministic, typo-proof execution.
-
-**Requirements**
-
-- `ffmpeg` and `ffprobe` on PATH
-  - macOS: `brew install ffmpeg`
-  - Debian/Ubuntu: `sudo apt install ffmpeg`
-  - Windows: https://ffmpeg.org/download.html
-
-**Usage**
-
-```bash
-/video-loop hero.mp4                    # Crossfade + optimize + encode MP4/WebM
-/video-loop hero.mp4 -d 2.0             # Custom crossfade duration (default: 1.5s)
-/video-loop hero.mp4 -q 23 -w 28        # Higher quality (lower CRF = bigger file)
-/video-loop hero.mp4 -p                 # Also extract poster frame
-/video-loop hero.mp4 -C                 # Skip crossfade — optimize/encode only
-/video-loop hero.mp4 -o public/videos/  # Custom output directory
-```
-
-**Flags**
-
-| Flag | Default | Description |
-|------|---------|-------------|
-| `-d` | `1.5` | Crossfade duration (seconds) |
-| `-q` | `26` | H.264 CRF (18 = high, 28 = small) |
-| `-w` | `32` | VP9 WebM CRF |
-| `-o` | input dir | Output directory |
-| `-p` | off | Extract poster frame (JPEG) |
-| `-C` | off | Disable crossfade, encode only (`-n` deprecated alias) |
-
-**What it does**
-
-Builds a lossless intermediate with an `xfade` crossfade at the start. Encodes H.264 MP4 (faststart, audio stripped) and VP9 WebM, with an optional poster. Playback verifies the perceived join; encoding alone does not guarantee an invisible transition. Reports sizes and suggested `<video>` markup.
-
-Output duration = original − crossfade (8s video, 2s fade → 6s loop). Rejects `-d >= duration/2` with a hard error.
-
-Rejects output paths that identify the source, including symlink and hardlink aliases. For a WebM source whose default WebM output would collide, choose another directory with `-o`.
-
-**Sources**
-
-- [FFmpeg](https://ffmpeg.org) — the video pipeline this skill orchestrates
-
----
-
-#### audio-loop
-
-Prepare an existing ambient audio bed for web looping: balance stereo, normalize loudness, and encode FLAC. Provide Web Audio playback starting on the first user gesture. The source must already join cleanly; source discontinuities need separate repair.
-
-**Requirements**
-
-- `ffmpeg` and `ffprobe` on PATH
-  - macOS: `brew install ffmpeg`
-  - Debian/Ubuntu: `sudo apt install ffmpeg`
-  - Windows: https://ffmpeg.org/download.html
-
-**Usage**
-
-```bash
-/audio-loop breeze.wav                  # Balance + normalize + FLAC encode
-/audio-loop breeze.wav -t -24           # Louder target (default -28 LUFS)
-/audio-loop breeze.wav -v 0.4           # Lower volume in the emitted JS snippet
-/audio-loop breeze.wav -B               # Skip stereo balance auto-correction
-/audio-loop breeze.wav -o public/audio/ # Custom output directory
-/audio-loop -s breeze.wav               # Save under ~/.agents/output/{project}/audio-loop/breeze/
-```
-
-**Flags**
-
-| Flag | Default | Description |
-|------|---------|-------------|
-| `-t <LUFS>` | `-28` | Integrated loudness target |
-| `-v <0..1>` | `0.6` | Target volume baked into the emitted JS snippet |
-| `-o <dir>` | input dir | Output directory |
-| `-s` / `-S` | off | Save to `~/.agents/output/{project}/audio-loop/{slug}/` / force no-save |
-| `-B` | off | Disable stereo balance auto-correction |
-
-**What it does**
-
-Attenuates the louder stereo channel when the L/R delta exceeds the chosen 1 dB default, unless `-B` disables balancing. Normalizes loudness, resamples, and encodes FLAC while preserving the processed sample count. Rejects nonfinite loudness results. Provides Web Audio playback with fade-in and the requested volume.
-
-**FLAC output.** FLAC preserves the processed PCM without a lossy encoder's priming behavior. It does not preserve the original WAV byte for byte after normalization or resampling, and browser decoding may resample again. Check continuity in the target playback environment.
-
-**Loop diagnosis.** The wrapper has no crossfade option. A crossfade that sounds worse does not identify the cause; inspect both the source boundary and decoded playback before choosing a repair.
-
-Ships with `references/scroll-tied-pattern.md` documenting the multiplicative factors architecture (`gain = TARGET × fadeInFactor × scrollVolumeFactor`) for cases where audio should track a visual transition like a hero video contracting out of view.
-
-**Sources**
-
-- [FFmpeg](https://ffmpeg.org) — the audio pipeline this skill orchestrates
-- [MDN Web Audio API](https://developer.mozilla.org/docs/Web/API/Web_Audio_API) — `AudioContext`, `AudioBufferSourceNode`, `GainNode` reference
-
----
 
 #### suno-produce
 
@@ -837,98 +562,6 @@ On request, `create` also draws on a songwriting-craft reference (song structure
 - [Blake Crosley — Suno V5.5 reference](https://blakecrosley.com/guides/suno) and [Stoke McToke — Suno meta tags guide](https://stokemctoke.com/the-complete-suno-ai-meta-tags-guide/) and [suno.wiki metatags](https://www.suno.wiki/faq/metatags/) — community-validated prompt-engineering frameworks
 
 ---
-
-#### markitdown
-
-Convert any document to Markdown using [Microsoft's `markitdown` CLI](https://github.com/microsoft/markitdown) — PDF, DOCX, PPTX, XLSX, HTML, CSV, JSON, XML, ZIP, EPub, images (OCR/EXIF), audio (transcription), and YouTube URLs.
-
-**Requirements**
-
-- Python ≥ 3.10 with the `markitdown` CLI on PATH:
-  - Full install: `pip install 'markitdown[all]'`
-  - Selective: `pip install 'markitdown[pdf,docx,pptx,xlsx]'` (groups: `pdf`, `docx`, `pptx`, `xlsx`, `xls`, `outlook`, `audio-transcription`, `youtube-transcription`, `az-doc-intel`)
-- For Azure Document Intelligence (`-d`): export `MARKITDOWN_DOCINTEL_ENDPOINT=https://<resource>.cognitiveservices.azure.com/`
-
-**Usage**
-
-```bash
-/markitdown ~/Downloads/report.pdf            # convert and print to terminal
-/markitdown -s ~/Downloads/report.pdf         # convert + save under ~/.agents/output/{project}/markitdown/report/
-/markitdown -s -p deck.pptx                   # use third-party plugins (e.g. markitdown-ocr)
-/markitdown -d invoice.pdf                    # Azure Document Intelligence
-/markitdown -k brand.html                     # keep base64 images inline
-/markitdown https://youtu.be/dQw4w9WgXcQ      # YouTube transcript
-/markitdown -l                                # list installed plugins, then exit
-```
-
-**Flags**
-
-| Flag | Default | Description |
-|------|---------|-------------|
-| `-s` | off | Save Markdown to `~/.agents/output/{project}/markitdown/{slug}/{stem}.md` |
-| `-S` | — | Force no-save (override an ambient save mode) |
-| `-d` | off | Use Azure Document Intelligence (needs `MARKITDOWN_DOCINTEL_ENDPOINT`) |
-| `-p` | off | Enable installed third-party `markitdown` plugins |
-| `-k` | off | Keep data URIs (base64 images) inline in the output |
-| `-l` | — | List installed plugins and exit |
-
-**What it does**
-
-Composes the right `markitdown` invocation from the flags and streams Markdown to the terminal — or, with `-s`, writes it under `~/.agents/output/{project}/markitdown/{slug}/{stem}.md` for downstream skills to consume via `-f`. Never auto-installs: a missing CLI prints the install command and stops.
-
-Refuses an existing save destination. Audio and OCR depend on the installed backend: the verified audio converter uses Google recognition, and OCR requires a configured client and model beyond `-p`. Verify data transfer and its authorization before processing; a local-only request must use a verified local backend.
-
-**Sources**
-
-- [Microsoft `markitdown`](https://github.com/microsoft/markitdown) (MIT) — the CLI this skill wraps
-
----
-
-#### download-media
-
-Download video or audio from a [yt-dlp-supported site](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) using the [`yt-dlp` CLI](https://github.com/yt-dlp/yt-dlp): full videos, mp3 audio, playlists, time-range clips, and subtitles. Personal and authorized use; no DRM circumvention.
-
-**Requirements**
-
-- `yt-dlp` on PATH: `brew install yt-dlp` (macOS) or `pipx install yt-dlp`
-- `ffmpeg` strongly recommended (merging, mp3 extraction, clipping): `brew install ffmpeg`
-
-**Usage**
-
-```bash
-/download-media https://youtu.be/dQw4w9WgXcQ                 # video, mp4, best compatible
-/download-media -a <url>                                      # mp3
-/download-media -r 1080 <url>                                 # cap at 1080p
-/download-media -p <playlist-url>                             # whole playlist
-/download-media -c 10:15-12:30 <url>                          # clip a segment
-/download-media -u "en.*" <url>                               # video + English subtitles
-/download-media -i <url>                                      # list formats, download nothing
-/download-media -d ~/Downloads <url>                          # custom destination
-/download-media <url> --embed-thumbnail --embed-metadata      # passthrough to yt-dlp
-```
-
-**Flags**
-
-| Flag | Default | Description |
-|------|---------|-------------|
-| `-a` | off | Audio only, mp3 (needs ffmpeg) |
-| `-b` | off | Best native quality — skip the mp4 compatibility preset |
-| `-p` | off | Full playlist (default: single video) |
-| `-i` | off | Inspect only — list available formats |
-| `-c A-B` | — | Clip a time range (needs ffmpeg) |
-| `-u <langs>` | — | Subtitles as sidecar files, e.g. `-u "en.*,fr"` |
-| `-r <height>` | — | Cap resolution, e.g. `-r 1080` |
-| `-d <dir>` | `~/.agents/output/{project}/download-media/{slug}/` | Destination directory |
-
-Anything after the URL passes to `yt-dlp` verbatim — cookies, SponsorBlock, download archives, chapter splitting, the full flag surface.
-
-**What it does**
-
-Composes the right `yt-dlp` invocation from the flags — mp4-compatible by default, preset-based audio extraction, playlist templating — downloads to a predictable destination, and reports the real post-merge file paths. Never auto-installs: a missing CLI prints the install command and stops.
-
-**Sources**
-
-- [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) (Unlicense) — the CLI this skill wraps
 
 </details>
 
@@ -1036,7 +669,7 @@ Govern `BRAND-VOICE.md` — the canonical writing voice document for a brand. Mi
 
 | Flag | Meaning |
 |------|---------|
-| `-u <url>` | URL source — `WebFetch` direct, fallback to `/markitdown -s <url>` |
+| `-u <url>` | URL source — `WebFetch` direct, then a Markdown conversion with an available tool when the page is binary |
 | `-n <id\|url>` | Notion page — via `mcp__claude_ai_Notion__notion-fetch` |
 | `-d <dir>` | Folder of MD/MDX — `Glob` aggregate |
 | `-f <file>` | Single MD/MDX/TXT file |
@@ -1209,7 +842,7 @@ Each skill works standalone. When the referenced companion skills are installed,
 /apex -f <abs code-ultrareview path>       fix the findings
 ```
 
-Or skip ahead: `/forge` → `/apex` for planned work, or `/oneshot` for trivial tasks. Run `/code-ultrareview` after any change for a full-strength fresh-eyes pass before committing.
+Or skip ahead: `/forge` → `/apex` for planned work. Run `/code-ultrareview` after any change for a full-strength fresh-eyes pass before committing.
 
 ### Deep external research → Plan
 
@@ -1232,8 +865,6 @@ save the report to e.g. ~/.agents/output/{project}/external-research/{slug}.md
 Happy path, new project:
 
 ```
-/scaffold next-cloudflare              bootstrap project
-      |
 /award-design "brief"                  force a universe — writes DESIGN.md + design-plan.md (the ladder)
       |
 /frontend-dev implement design-plan.md  build the authorized ladder (or one selected chunk)
@@ -1252,8 +883,6 @@ Happy path, new project:
 Everyday project, no award ask:
 
 ```
-/scaffold next-cloudflare              bootstrap project
-      |
 /frontend-dev "<feature>"              build under the ritual and the floors — reads DESIGN.md when one exists
       |
 /design-system init                    (fallback) scaffold a minimal DESIGN.md — tokens enforced from then on
@@ -1305,8 +934,6 @@ graph LR
   forge -->|"-i"| issues(GitHub Issues)
   issues -->|"-f #N"| apex
 
-  scaffold --> award-design
-  scaffold --> frontend-dev
   frontend-dev -->|direction needed or rendered review| award-design
   award-design -->|plan or selected chunk| frontend-dev
   frontend-dev <-->|DESIGN.md| design-system
@@ -1318,25 +945,9 @@ graph LR
   style issues fill:#2d333b,stroke:#8b949e,stroke-dasharray: 5 5
 ```
 
-`oneshot` escalates to `apex` or `forge` when a task outgrows it. `markitdown -s` produces a file any `-f` consumer can read. `write-clear-readme` falls back to a manual pattern check when `humanize-en` is absent.
+`write-clear-readme` falls back to a manual pattern check when `humanize-en` is absent.
 
 </details>
-
----
-
-## Testing
-
-The Python `unittest` suite in `tests/` checks repository contracts and bundled-script behavior, including CLI and cross-skill integration cases.
-
-```bash
-# Run everything
-python3 -m unittest discover tests/ -v
-
-# Run one skill
-python3 -m unittest discover tests/<skill-name>/ -v
-```
-
-The test harness uses the Python standard library; some integration cases require external tools. See [testing conventions](./.agents/rules/repo-conventions.md#testing) and [validation requirements](./AGENTS.md#validation).
 
 ---
 
@@ -1355,16 +966,16 @@ Repo guidance is cross-agent: [`AGENTS.md`](./AGENTS.md) is the agent-facing ind
 - [`agentskills-spec.md`](./.agents/rules/agentskills-spec.md) — canonical frontmatter, folder anatomy, size budget
 - [`claude-code-skills.md`](./.agents/rules/claude-code-skills.md) — Claude Code extensions and string substitutions
 - [`skill-authoring.md`](./.agents/rules/skill-authoring.md) — official Anthropic `skill-creator`, local review policy, and required verification
-- [`repo-conventions.md`](./.agents/rules/repo-conventions.md) — flag model, output paths, install, plugin marketplace, test value and placement
+- [`repo-conventions.md`](./.agents/rules/repo-conventions.md) — flag model, output paths, install, plugin marketplace, testing policy
 - [`skill-prose-rules.md`](./.agents/rules/skill-prose-rules.md) — canonical writing-rules block embedded in every prose-emitting skill
 - [`skill-label-hygiene-rules.md`](./.agents/rules/skill-label-hygiene-rules.md) — canonical label-hygiene block embedded in skills that ship code, commits, PR bodies, and review prose
 - [`skill-execution-discipline-rules.md`](./.agents/rules/skill-execution-discipline-rules.md) — canonical execution-discipline block embedded in code-producing skills
 - [`skill-adversarial-verification-rules.md`](./.agents/rules/skill-adversarial-verification-rules.md) — canonical adversarial-verification block embedded in skills whose output is a finding or decision
-- [`skill-quality-lens-rules.md`](./.agents/rules/skill-quality-lens-rules.md) — canonical quality lens shipped as `references/quality-lens.md` in the implementation workflows
+- [`skill-quality-lens-rules.md`](./.agents/rules/skill-quality-lens-rules.md) — canonical quality lens shipped as `references/quality-lens.md` in the implementation workflow
 
 ### Canonical blocks
 
-Shared rules ship inside each declaring skill so independent installs retain their instructions. Edit the canonical sources in `.agents/rules/`, then run `python3 scripts/sync_writing_rules.py`. Tests check copy parity and internal-label leaks.
+Shared rules ship inside each declaring skill so independent installs retain their instructions. Edit the canonical sources in `.agents/rules/`, then run `python3 scripts/sync_writing_rules.py`.
 
 ---
 
