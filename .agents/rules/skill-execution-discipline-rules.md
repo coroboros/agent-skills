@@ -27,7 +27,6 @@ Writing rules (`skill-prose-rules.md`) govern *style* of the prose a skill emits
 
 The sync script reads this list:
 
-- apex
 - award-design
 - code-ultrareview
 - frontend-dev
@@ -43,6 +42,7 @@ Scope rule — skills that write, edit, or propose code (implementation, review,
 - suno-produce — emits TRACK.md / ALBUM.md (per-project content artifact), not code.
 - notion — routes to MCP/CLI and emits a short status report, not code.
 - humanize-en — text scrubber; different scope entirely.
+- apex: its steps state the same discipline (reuse first, smallest change, tests seen failing, scope kept), measured as a whole; the block would repeat it.
 
 ## Rules for skill authors
 

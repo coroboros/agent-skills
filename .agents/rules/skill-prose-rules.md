@@ -31,7 +31,6 @@ The canonical block's `/humanize-en` line governs prose a skill *emits* (the doc
 
 The sync script reads this list:
 
-- apex
 - award-design
 - brand-voice
 - code-ultrareview
@@ -45,6 +44,7 @@ The sync script reads this list:
 - `humanize-en` — IS the scrubber; circular dependency.
 - `design-system` — tooling skill emitting short status reports, not prose artifacts.
 - `notion` — tooling skill routing to MCP/CLI and emitting short status reports, not prose artifacts.
+- `apex`: its fourth step sets the report rules it needs, measured with the rest of the skill; the block would state a second set.
 
 ## Rules for skill authors
 

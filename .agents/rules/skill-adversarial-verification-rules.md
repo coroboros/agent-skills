@@ -30,11 +30,10 @@ The block defines evidence handling without a scoring scale. Each skill owns its
 The sync script reads this list:
 
 - forge
-- apex
 - award-design
 - code-ultrareview
 
-Scope rule — skills whose primary output is a claim, a finding, or a decision that drives expensive or irreversible action, and that already run a verification loop. forge decides; code-ultrareview surfaces defects; apex self-validates in eXamine; award-design refutes its own committed direction and the built site in its review mode.
+Scope rule — skills whose primary output is a claim, a finding, or a decision that drives expensive or irreversible action, and that already run a verification loop. forge decides; code-ultrareview surfaces defects; award-design refutes its own committed direction and the built site in its review mode.
 
 ## Excluded skills (with reason)
 
@@ -45,6 +44,7 @@ Scope rule — skills whose primary output is a claim, a finding, or a decision 
 - suno-produce — emits TRACK.md / ALBUM.md (per-project content artifact), not findings.
 - notion — routes to MCP/CLI and emits a short status report, not findings.
 - humanize-en — text scrubber; different scope entirely.
+- apex: its third step proves each requirement against the final diff, measured with the rest of the skill; the block would repeat it.
 
 ## Rules for skill authors
 

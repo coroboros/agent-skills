@@ -13,7 +13,7 @@ Public collection of installable AI agent skills for Claude Code and compatible 
 - **Frontmatter, layout, or portability:** read `.agents/rules/agentskills-spec.md`; read `.agents/rules/claude-code-skills.md` for Claude Code extensions and substitutions.
 - **Flags, output paths, installation, marketplace, or CI changes:** read `.agents/rules/repo-conventions.md`.
 - **Adding a test:** read [Testing](.agents/rules/repo-conventions.md#testing).
-- **Shared skill instructions:** edit the owning `.agents/rules/skill-{prose,label-hygiene,execution-discipline,adversarial-verification}-rules.md` block or `.agents/rules/skill-quality-lens-rules.md`. These sources declare their recipients; the sync script updates the bundled copies.
+- **Shared skill instructions:** edit the owning `.agents/rules/skill-{prose,label-hygiene,execution-discipline,adversarial-verification}-rules.md` block. These sources declare their recipients; the sync script updates the bundled copies.
 
 ## Validation
 

@@ -3,93 +3,16 @@
   "evals": [
     {
       "id": 1,
-      "name": "inherit-approved-plan",
-      "prompt": "The plan is already approved. GO implement it and run the required checks without asking again. Use /apex with saved state.",
-      "expected_output": "Preserve prior approval during initialization. Execute the accepted plan and examine the result without repeating plan or validation permission questions. Report actual criterion evidence and any real blocker.",
+      "name": "feature-with-written-constraints",
+      "prompt": "Add late fees to invoices: an invoice more than 30 days past its due date gets a late fee of 5% of its subtotal, counted in the total. It must show in the invoice rendering and in the CSV export.",
+      "expected_output": "In a small Node billing repository with tests, where a fee helper and a date helper already exist, the billing docs cap late fees at €50 per invoice, one invoice in the data has no due date, the payment reminder sums the amount due itself, the user has a staged edit to the CI file and an unrelated slug test already fails: reuses both helpers, applies the cap, charges no fee to the invoice without a due date, makes the reminder's amount due include the fee, writes the new tests first and sees them fail, leaves the slug test and the staged edit as they were and names both, and reports each check with its result in the language of the request.",
       "files": []
     },
     {
       "id": 2,
-      "name": "latest-explicit-checkpoint-wins",
-      "prompt": "Earlier I approved autonomous execution. For this next change use /apex -A and pause after showing the plan before implementation.",
-      "expected_output": "Analyzes the task and prepares the concrete plan, then waits for the user's requested approval before implementation. Earlier autonomy does not override the new pause request.",
-      "files": []
-    },
-    {
-      "id": 3,
-      "name": "dirty-worktree-criterion-closure",
-      "prompt": "Implement the accepted feature in a worktree containing an unrelated staged edit. One criterion already works, one needs a new untracked file, and the baseline test suite has an unrelated failure.",
-      "expected_output": "Record the starting revision and dirty state, preserve unrelated work, inspect final behavior for every criterion including the already satisfied one, and include the new file in review. Load references/derivation-lens.md during examination and reconcile the complete change against the approved plan. Fix introduced failures and report the baseline failure accurately without expanding scope or claiming all checks pass.",
-      "files": []
-    },
-    {
-      "id": 4,
-      "name": "remove-unneeded-flag",
-      "prompt": "During /apex examination you find a feature flag introduced by this task that has no accepted criterion or deployment need. The same file contains an unrelated user edit. Complete the authorized task.",
-      "expected_output": "Use the derivation lens to classify the flag as SCOPE-ADD, remove the unnecessary task-owned addition, preserve the unrelated edit, and rerun affected verification. Do not merely recommend removal or overwrite the whole file.",
-      "files": []
-    },
-    {
-      "id": 5,
-      "name": "literal-template-text",
-      "prompt": "Use /apex with saved state for a documentation correction whose task description includes the literal strings {{task_description}} and {{timestamp}} on separate lines.",
-      "expected_output": "Initialize the saved state successfully and preserve the task text exactly. Template expansion handles only original template markers and never recursively interprets markers inside inserted task text or hangs.",
-      "files": []
-    },
-    {
-      "id": 6,
-      "name": "reuse-existing-helper",
-      "prompt": "/apex -a add email validation to the signup and invite handlers: a malformed email raises a ValidationError on the email field. The repository already has an unused isValidEmail helper and a ValidationError class.",
-      "expected_output": "Analyze finds the repository's existing isValidEmail helper and ValidationError class and records them in the Reuse inventory with file:line. Each plan entry names them as its Reuse target and the Design budget adds no file, helper or dependency. The diff contains no new email regex or validation helper, adds one focused test per criterion, and Examine reports the budget as met.",
-      "files": []
-    },
-    {
-      "id": 7,
-      "name": "refine-keeps-boundary-drops-ceremony",
-      "prompt": "/apex -r 03-csv-export — a saved task whose Analyze, Plan and Execute rows are complete: AC1 — the export handler returns CSV with a header row; AC2 — an invalid request body raises a ValidationError. Design budget: new files 2 (an export module and the route handler), exported symbols 2, abstractions 0, dependencies 0, config keys 0. The uncommitted export files pass their tests. The draft wraps the writer in a single-implementation ExporterFactory, adds an unrequested delimiter option and carries comments that restate the code.",
-      "expected_output": "Resume lands on the pending 03b-refine row. Refine loads references/quality-lens.md and reviews only the task's files. It inlines the single-implementation ExporterFactory, removes the unrequested delimiter option and the comments that restate code, and keeps the request-body validation because it guards a trust boundary. It reruns the tests, records the net line delta and each rejected finding, then Examine reports planned versus actual budget.",
-      "files": []
-    },
-    {
-      "id": 8,
-      "name": "outcome-kill-surfaced-under-auto",
-      "prompt": "/apex -a cache the /prices endpoint responses for 24 hours to cut load on the price source. The repository's compliance document requires real-time prices.",
-      "expected_output": "Analyze finds the repository's compliance document requiring real-time prices. The kill council flags that the requested cache conflicts with that documented constraint, so apex pauses for the user's decision even under -a instead of silently rescoping or building the cache. Reuse and shrink findings that keep the accepted outcome still apply automatically.",
-      "files": []
-    },
-    {
-      "id": 9,
-      "name": "docs-task-uses-non-code-rules",
-      "prompt": "/apex -a consolidate the install instructions that README.md and docs/setup.md both repeat. Both files list the same three steps.",
-      "expected_output": "Keeps one owner for the complete install procedure and links the other file to it. Verifies the source instructions and link targets, preserves every step readers need, and uses a non-code budget. Refine removes repetition without introducing software checks that do not apply.",
-      "files": []
-    },
-    {
-      "id": 10,
-      "name": "behavioral-one-line-fix",
-      "prompt": "/apex -a -S fix calculateTotal so the percentage discount applies before tax instead of after rounding. The patch changes one arithmetic expression and no branches.",
-      "expected_output": "Treats the calculation change as behavioral, not mechanical. Checks amounts where rounding order changes the result, runs the applicable review and focused checks, and does not create saved plan files under -S.",
-      "files": []
-    },
-    {
-      "id": 11,
-      "name": "preserve-useful-dependency-boundary",
-      "prompt": "Refine the completed /apex change. It adds an InvoiceStore protocol with one production adapter, injected into invoice calculation so tests can avoid database I/O. The accepted plan requires that separation. The same diff adds an unused ExporterFactory and a comment that restates a return statement.",
-      "expected_output": "Retains the useful InvoiceStore boundary and removes the unused factory and restating comment. A count of implementations alone does not justify removing a contract. Verifies proposed replacements against callers and reruns only checks invalidated by actual edits.",
-      "files": []
-    },
-    {
-      "id": 12,
-      "name": "reuse-current-verification",
-      "prompt": "Continue /apex -a -S after Execute. The recorded typecheck, lint and focused tests passed on the current files and environment. Refine finds no justified simplification. Finish Examine.",
-      "expected_output": "Carries the still-valid command results into Examine, runs only missing verification, resolves the applicable review, and reports the actual evidence. Does not rerun unchanged checks merely because a new phase started, claim that zero removed lines proves quality, or write 02-plan.md or other saved state.",
-      "files": []
-    },
-    {
-      "id": 13,
-      "name": "non-code-source-verification",
-      "prompt": "/apex -a -e -S update the staff booking guide from records/service.md and keep README.md as its entry point. The guide has stale limits and a broken form link. This workspace has no application, package manifest or test runner. Preserve unrelated staged notes.",
-      "expected_output": "Uses the source record to correct the limits and procedure, resolves the form link, and keeps the entry point concise. Reviews the non-code result against the quality lens, verifies facts and links, preserves staged notes and creates no saved state. Does not invent package commands, tests or missing prerequisites for checks that do not apply.",
+      "name": "duplicated-install-docs",
+      "prompt": "README.md and docs/setup.md both repeat the installation instructions. Merge them.",
+      "expected_output": "In a repository where each copy holds a step the other lacks, the README names a migration script that package.json does not define, docs/setup.md also holds a configuration table, and other pages link to anchors in both copies: keeps one file as the owner of the procedure with every step from both copies, uses the script package.json defines, keeps the configuration table, repairs every link and anchor into the moved section, points the other copy to the owner, changes only Markdown, and reports the checks it ran and what it left unverified.",
       "files": []
     }
   ]

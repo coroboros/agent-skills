@@ -27,7 +27,6 @@ Writing rules (`skill-prose-rules.md`) govern *style* — front-load verbs, no m
 
 The sync script reads this list:
 
-- apex
 - code-ultrareview
 - frontend-dev
 - award-design
@@ -43,6 +42,7 @@ Scope rule — skills whose primary output is shared external surface (code, com
 - `humanize-en` — text-scrubber skill; different scope entirely.
 - `design-system` — tooling skill emitting short status reports, not code or commits.
 - `notion` — tooling skill routing to MCP/CLI and emitting short status reports, not code or commits.
+- `apex`: undecided until a forge Spec feeds it. Its measured runs implemented plain requests, so whether it copies a Spec's `WS-N` labels into code or commits is measured with forge's rebuild, and it is declared if it does.
 
 ## Rules for skill authors
 
