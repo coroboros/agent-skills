@@ -65,7 +65,6 @@ Skills are grouped by plugin. Each plugin collects related skills — expand any
 
 | Plugin | Skill | Description |
 |--------|-------|-------------|
-| Workflow | [forge](#forge) | Research, weigh approaches, decide — emit one apex-ready plan |
 | Workflow | [apex](#apex) | Implementation in one run: map what exists, smallest complete change, proof, plain report |
 | Coding | [code-ultrareview](#code-ultrareview) | Eight-axis judgment review at full strength, in-session — fresh eyes before commit |
 | Design | [award-design](#award-design) | Art direction — DESIGN.md, build ladder, and rendered review |
@@ -87,60 +86,12 @@ Skills inherit the session model and effort. Their `compatibility` fields declar
 
 ### Workflow Skills
 
-Strategic thinking, planning, and implementation — `forge`, `apex`.
+Implementation in one run: `apex`.
 
 <details>
-<summary><em>forge · apex</em></summary>
+<summary><em>apex</em></summary>
 
 <br>
-
-#### forge
-
-Pre-implementation thinking — research the problem space, weigh approaches with devil's-advocate rigor, decide what's reversible while surfacing the load-bearing forks for the user, and emit one apex-ready plan. The "think" half; `apex` is the "build" half.
-
-**Usage**
-
-```bash
-# Exploratory question — default emits a Decision and pauses for decompose
-/forge should we use Neon or Supabase for our serverless Postgres?
-
-# Build verb in the idea — promotes to a Spec with workstreams
-/forge -s add user authentication with OAuth and email/password
-
-# Auto mode + create GitHub issues
-/forge -s -a -i migrate from REST to GraphQL
-```
-
-**Flags**
-
-| Flag | Description |
-|------|-------------|
-| `-s` / `-S` | Save artifact to `~/.agents/output/{project}/forge/forge-{slug}.md` / force no-save |
-| `-i` / `-I` | Create GitHub issues from workstreams (implies `-s`) / disable |
-| `-a` / `-A` | Auto mode — skip Q&A, decide reasonable forks, no revision pause / disable |
-| `-e` / `-E` | Economy mode — use direct research and sequential review without subagents / disable |
-| `-f` | Load prior context (forge plan, RFC, GitHub issue `#N` or URL) |
-
-Uppercase forms disable the ambient default when the skill runs with a pre-set mode. Requires `gh` authenticated when using `-i` or passing a GitHub URL/`#N` to `-f`.
-
-**What it does**
-
-1. **Hunt** — frames the problem and researches the unresolved questions. Uses independent work where useful, with source authority and direct evidence determining confidence. Further research follows a consequential evidence gap.
-2. **Judge** — compares viable approaches, tests failure modes, and challenges consequential decisions with independent critics when available. No minimum number of approaches, agents, or findings is required; an explicitly requested council still runs.
-3. **Decide** — three tiers: **decide** the reversible and conventional calls, **surface** the structurally load-bearing forks for the user (named with the pick, the runner-up, and what would flip it), **escalate** the few forks the user genuinely owns.
-4. **Forge** — chooses the artifact shape, audits and validates it, saves when requested, and routes within the existing mandate. A requested checkpoint or unresolved user-owned decision still pauses the work.
-
-**Routing.** Produces a `# Decision:` for deliberation or a `# Spec:` with one or more natural workstreams when a build plan is established. Planning-only requests end at that artifact. An existing implementation mandate ends with the `/apex` command, which only the user can start; the task owner completes it within the accepted scope. Auto mode removes routine questions, while missing user-owned decisions and explicit checkpoints remain.
-
-**Sources**
-
-- [anthropics/knowledge-work-plugins — product-brainstorming](https://github.com/anthropics/knowledge-work-plugins/tree/main/product-management/skills/product-brainstorming) — divergent/convergent ideation modes and frameworks
-- [anthropics/knowledge-work-plugins — write-spec](https://github.com/anthropics/knowledge-work-plugins/tree/main/product-management/skills/write-spec) — PRD structure, acceptance-criteria craft, ruthless prioritization
-- [Melvynx/aiblueprint — ultrathink](https://github.com/Melvynx/aiblueprint) — craftsman simplification discipline
-- [mattpocock/skills — grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) — decision-tree interview behind the opt-in deep grill
-- [mattpocock/skills — to-issues](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-issues) — vertical-slice decomposition and HITL/AFK tagging
-
----
 
 #### apex
 
@@ -150,7 +101,7 @@ One run from request to proven change, for substantial work on code, documents o
 
 ```bash
 /apex add late fees to overdue invoices
-/apex <abs path to a spec or forge plan>
+/apex <abs path to a spec or plan>
 ```
 
 **What it does**
@@ -797,35 +748,17 @@ Companion repos install by `owner/repo` shorthand.
 
 Each skill works standalone. When the referenced companion skills are installed, the optional handoffs below cover longer workflows without extra integration.
 
-### Thinking → Planning → Building
+### Building → Reviewing
 
 ```
-/forge -s "<question or idea>"               think, decide, and plan
-      |
-/apex <abs forge path> "<task>"              implement and prove the change
+/apex "<task>"                             implement and prove the change
       |
 /code-ultrareview -s                       review the change (full strength, report-only)
       |
 /apex <abs code-ultrareview path>          fix the findings
 ```
 
-Or skip ahead: `/forge` → `/apex` for planned work. Run `/code-ultrareview` after any change for a full-strength fresh-eyes pass before committing.
-
-### Deep external research → Plan
-
-The native `/deep-research` and [Claude's Research](https://claude.com/blog/research) run hundreds of queries — deeper than `forge`'s Hunt. Neither scores source reliability nor detects bias, so treat the output as untrusted. Save the cited Markdown to an absolute path and pipe it into `forge`:
-
-```
-/deep-research or Claude Desktop Research     hundreds of queries, cited Markdown
-      |
-save the report to e.g. ~/.agents/output/{project}/external-research/{slug}.md
-      |
-/forge -f <abs path> "<question informed by the research>"   forge reads verbatim per the -f contract
-      |
-/apex <abs forge path> "<task>"                              apex builds
-```
-
-`forge` reads any absolute Markdown path verbatim via `-f`, and `apex` reads the path in its task. Hunt is research-as-input sized for tens of queries; deep research is research-as-deliverable sized for hundreds.
+Run `/code-ultrareview` after any change for a full-strength fresh-eyes pass before committing.
 
 ### Design → Develop
 
@@ -897,10 +830,6 @@ Skill-to-skill links are optional: each skill installs independently. Declared J
 
 ```mermaid
 graph LR
-  forge -->|"spec path"| apex
-  forge -->|"-i"| issues(GitHub Issues)
-  issues --> apex
-
   frontend-dev -->|direction needed or rendered review| award-design
   award-design -->|plan or selected chunk| frontend-dev
   frontend-dev <-->|DESIGN.md| design-system
@@ -908,8 +837,6 @@ graph LR
 
   brand-voice -->|"BRAND-VOICE.md / -f"| humanize-en
   write-clear-readme -.->|if installed| humanize-en
-
-  style issues fill:#2d333b,stroke:#8b949e,stroke-dasharray: 5 5
 ```
 
 `write-clear-readme` falls back to a manual pattern check when `humanize-en` is absent.

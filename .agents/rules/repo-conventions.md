@@ -40,9 +40,9 @@ Use this scheme for scratch reports and intermediate state. Requested deliverabl
 Skills compose through explicit paths. A producer saves its file, then reports the **fully-expanded absolute path** and the exact next command with that path inlined:
 
 ```
-/forge -s "oauth authentication"
-  saved → /Users/<you>/.agents/output/<project>/forge/forge-oauth-authentication.md
-  next  → /apex /Users/<you>/.agents/output/<project>/forge/forge-oauth-authentication.md
+/code-ultrareview -s
+  saved → /Users/<you>/.agents/output/<project>/code-ultrareview/code-ultrareview-checkout-flow.md
+  next  → /apex /Users/<you>/.agents/output/<project>/code-ultrareview/code-ultrareview-checkout-flow.md
 ```
 
 **`-f <path>`** — the value is an **explicit path, used verbatim**. The consumer `Read`s exactly that path. No filename reconstruction, no `{producer}`/`{project}` inference, no glob, no "latest" guess — the producer already printed the real path and the bridge carries it literally. A path that does not exist → fail loud (regenerate via the producer, or correct the path). That is the whole contract: paths are explicit, never magic.

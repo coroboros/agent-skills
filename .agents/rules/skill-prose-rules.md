@@ -34,7 +34,6 @@ The sync script reads this list:
 - award-design
 - brand-voice
 - code-ultrareview
-- forge
 - frontend-dev
 - suno-produce
 - write-clear-readme

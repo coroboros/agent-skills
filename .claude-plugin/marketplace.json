@@ -11,11 +11,10 @@
   "plugins": [
     {
       "name": "workflow-skills",
-      "description": "Strategic thinking, planning, and implementation — forge, apex",
+      "description": "Implementation in one run, from request to proven change",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/forge",
         "./skills/apex"
       ]
     },

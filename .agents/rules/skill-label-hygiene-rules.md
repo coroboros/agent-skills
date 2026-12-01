@@ -31,18 +31,17 @@ The sync script reads this list:
 - frontend-dev
 - award-design
 
-Scope rule — skills whose primary output is shared external surface (code, commits, PR bodies, review prose, fix patches). Skills whose primary output is a per-project content artifact (DESIGN.md, BRAND-VOICE.md, CLAUDE.md, README.md, TRACK.md, forge planning files) are deliberately excluded because (a) the user owns the vocabulary in those files and (b) the leak patterns rarely appear there.
+Scope rule — skills whose primary output is shared external surface (code, commits, PR bodies, review prose, fix patches). Skills whose primary output is a per-project content artifact (DESIGN.md, BRAND-VOICE.md, CLAUDE.md, README.md, TRACK.md) are deliberately excluded because (a) the user owns the vocabulary in those files and (b) the leak patterns rarely appear there.
 
 ## Excluded skills (with reason)
 
 - `brand-voice` — emits BRAND-VOICE.md (per-project content artifact).
-- `forge` — emits per-project planning artifact whose format vocabulary IS `WS-N`; carve-out applies file-wide.
 - `suno-produce` — emits TRACK.md / ALBUM.md (per-project content artifact).
 - `write-clear-readme` — emits README.md (per-project content artifact).
 - `humanize-en` — text-scrubber skill; different scope entirely.
 - `design-system` — tooling skill emitting short status reports, not code or commits.
 - `notion` — tooling skill routing to MCP/CLI and emitting short status reports, not code or commits.
-- `apex`: undecided until a forge Spec feeds it. Its measured runs implemented plain requests, so whether it copies a Spec's `WS-N` labels into code or commits is measured with forge's rebuild, and it is declared if it does.
+- `apex`: measured without the block, and no skill of this collection hands it a plan with step codes; it is declared if a run shows it copying a plan's labels into code or commits.
 
 ## Rules for skill authors
 
