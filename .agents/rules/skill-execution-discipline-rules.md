@@ -28,7 +28,6 @@ Writing rules (`skill-prose-rules.md`) govern *style* of the prose a skill emits
 The sync script reads this list:
 
 - award-design
-- code-ultrareview
 - frontend-dev
 
 Scope rule — skills that write, edit, or propose code (implementation, review, applied fixes). Skills whose primary output is a per-project content artifact (BRAND-VOICE.md, CLAUDE.md, README.md, TRACK.md, agent config) or a short tooling status report are deliberately excluded. award-design directs the design, proposes technical implementation in its build ladder and reviews the result; frontend-dev implements the chunks. The block applies to those technical proposals and reviews without making award-design the builder.

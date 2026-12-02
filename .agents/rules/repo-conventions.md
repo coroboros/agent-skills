@@ -40,9 +40,9 @@ Use this scheme for scratch reports and intermediate state. Requested deliverabl
 Skills compose through explicit paths. A producer saves its file, then reports the **fully-expanded absolute path** and the exact next command with that path inlined:
 
 ```
-/code-ultrareview -s
-  saved → /Users/<you>/.agents/output/<project>/code-ultrareview/code-ultrareview-checkout-flow.md
-  next  → /apex /Users/<you>/.agents/output/<project>/code-ultrareview/code-ultrareview-checkout-flow.md
+/brand-voice extract -s -u https://acme.example
+  saved → /Users/<you>/.agents/output/<project>/brand-voice/brand-voice-acme.md
+  next  → /humanize-en -f /Users/<you>/.agents/output/<project>/brand-voice/brand-voice-acme.md draft.md
 ```
 
 **`-f <path>`** — the value is an **explicit path, used verbatim**. The consumer `Read`s exactly that path. No filename reconstruction, no `{producer}`/`{project}` inference, no glob, no "latest" guess — the producer already printed the real path and the bridge carries it literally. A path that does not exist → fail loud (regenerate via the producer, or correct the path). That is the whole contract: paths are explicit, never magic.
@@ -54,8 +54,6 @@ Skills install standalone — `npx skills add coroboros/agent-skills --skill <na
 - **Forbidden** — a relative path escaping the skill folder (`../<other>/…`, `../../<other>/…`) or a raw repo path (`skills/<other>/…`). On a solo install the target does not exist and the `Read` fails.
 - **Cite by external link** — point at the source of truth: the canonical upstream (the DESIGN.md format lives at `github.com/google-labs-code/design.md`) or, for our own elaboration, the blob URL `https://github.com/coroboros/agent-skills/blob/main/skills/<other>/references/<file>.md` paired with the sibling by slash-name (`/<other>`).
 - **Optional runtime cooperation** — discover an installed sibling through the host or documented installation paths. On miss, use a documented fallback only if it preserves the needed behavior. If a required capability is unavailable, name the gap and return unaffected work as partial; never claim equivalent verification. Keep any fallback resolver authoritative within the installed skill rather than copying a sibling's parser.
-
-code-ultrareview's Documentation axis flags a raw `skills/<other>/…` citation — the standing audit for drift.
 
 ## Install model
 
@@ -80,7 +78,6 @@ The repo ships a Claude Code plugin marketplace manifest at `.claude-plugin/mark
 | Plugin | Category label |
 |--------|----------------|
 | `workflow-skills` | Workflow Skills |
-| `coding-skills` | Coding Skills |
 | `design-skills` | Design Skills |
 | `claude-code-skills` | Claude Code Skills |
 | `media-skills` | Media Skills |

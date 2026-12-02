@@ -22,7 +22,6 @@ Scanned by Cisco's `skill-scanner`.
 - [Requirements](#requirements)
 - [Skills](#skills)
   - [Workflow Skills](#workflow-skills)
-  - [Coding Skills](#coding-skills)
   - [Design Skills](#design-skills)
   - [Media Skills](#media-skills)
   - [Productivity Skills](#productivity-skills)
@@ -66,7 +65,6 @@ Skills are grouped by plugin. Each plugin collects related skills — expand any
 | Plugin | Skill | Description |
 |--------|-------|-------------|
 | Workflow | [apex](#apex) | Implementation in one run: map what exists, smallest complete change, proof, plain report |
-| Coding | [code-ultrareview](#code-ultrareview) | Eight-axis judgment review at full strength, in-session — fresh eyes before commit |
 | Design | [award-design](#award-design) | Art direction — DESIGN.md, build ladder, and rendered review |
 | Design | [frontend-dev](#frontend-dev) | Frontend implementation — design plans, surface archetypes, and applicable state checks |
 | Design | [design-system](#design-system) | Govern an existing DESIGN.md — token enforcement plus a CLI lifecycle |
@@ -118,97 +116,6 @@ The run asks only before an action that cannot be undone or a decision that belo
 - [Melvynx/aiblueprint, apex](https://github.com/Melvynx/aiblueprint): the APEX name and its analyze, plan, execute and examine stages
 
 ---
-
-</details>
-
----
-
-### Coding Skills
-
-Review changes before commit — `code-ultrareview`.
-
-<details>
-<summary><em>code-ultrareview</em></summary>
-
-<br>
-
-#### code-ultrareview
-
-Eight-axis judgment code review at full strength, in-session. The default runs every axis and the full applicable battery with no sampling; `--axes` is an explicitly scoped mode with no repository verdict. The 8 axes (Correctness, Simplification, Tests, Documentation, Style, Intent, Design/API, Performance) run as parallel `Explore` subagents on Claude Code or the harness equivalent; Coherence joins as a 9th when a manifest, `SKILL.md`, `tsconfig.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, or root `README.md` is in the diff. In-session on the user's own subscription — distinct from Anthropic's remote `/ultrareview`.
-
-**Usage**
-
-```bash
-/code-ultrareview                              # full 8-axis review, print report
-/code-ultrareview -s                           # save the report + JSONL for /apex
-/code-ultrareview -b origin/main               # review HEAD against an explicit base
-/code-ultrareview --verify-build               # require the canonical project test gate to pass
-/code-ultrareview --mutation-test              # add Stryker / Pitest / mutmut on changed files
-/code-ultrareview --reconcile @auto            # add Intent-axis derivation sub-mode
-/code-ultrareview --apply-safe                 # full review + gated low-risk fixes
-/code-ultrareview --preflight                  # list tools the battery would run, no review
-/code-ultrareview --axes correctness,tests     # subset of axes
-```
-
-**Flags**
-
-| Flag | Description |
-|------|-------------|
-| `-s` / `-S` | Save the report + JSONL to `~/.agents/output/{project}/code-ultrareview/code-ultrareview-{slug}.{md,jsonl}` / force no-save |
-| `-b <ref>` | Override the review base (skip auto-detection) |
-| `--repo-kind <kind>` | Override the scope classifier. `<kind>` ∈ `skills`, `app`, `library`, `docs`, `monorepo`, `python`, `rust`, `go`, `unknown`. Persistent per-repo at `.code-ultrareview.yaml`; the flag wins on conflict. Invalid value exits 2 |
-| `--reconcile <input>` | Activate the Intent-axis derivation sub-mode. `<input>` ∈ `@auto`, `@pr`, an explicit path or directory, `gh:pr:<N>`, `gh:issue:<owner>/<repo>#<N>`, or a GitHub issue URL |
-| `--verify-build` | Run the canonical project test command as an atomic gate. Missing prerequisites, failures, and timeouts block; generic results never re-score findings |
-| `--mutation-test` | Stryker targets changed JS/TS source files; configured Pitest/mutmut runs emit changed-file survivors and uncovered mutations. Maven and Gradle run from `PATH` in offline mode. Missing config/tool, incomplete evaluation, or a failed run blocks the review |
-| `--apply-safe` | Opt-in writers — manifest version sync, structured-field description sync (full-agreement guard), model-authored regression tests for confirmed bugs. Diff preview + per-file confirmation |
-| `--include-prose` | Coherence axis compares README freeform paragraphs (default: structured fields only) |
-| `--axes <list>` | Comma-separated axes subset (e.g. `correctness,tests`). Default: all 8 + Coherence when triggered |
-| `--preflight` | Validate applicable analyzers and print exact install commands. Exits 3 when coverage is incomplete; never installs |
-
-**The five phases**
-
-1. **Scope** — deterministic, no LLM: resolves the diff, classifies the repo (one of 9 kinds), reads the cross-agent instruction chain, decides whether Coherence activates.
-2. **Tool battery** — per-language analysis produces unassessed observations (`confidence: 0`). Successful execution does not prove a defect. Never auto-installs.
-3. **Axis review** — reviewers inspect the diff and observations in context, using available host concurrency. Ingestion retains observations even if an axis reviewer omits them.
-4. **Validation** — independent validators assess every observation, including high-confidence author claims. Each is confirmed, refuted with evidence, or retained as unverified. Model and effort inherit the session. The reporting threshold is a local rubric; `--verify-build` runs before validation.
-5. **Synthesis** — uses validated results only, deduplicates findings, and produces a verdict, Conventional Comments JSONL, and `What I did NOT check`. Rejected raw observations cannot reappear. Security, runtime performance, and flaky-test detection remain separate scopes.
-
-**Tool battery — tool → axis**
-
-The battery resolves every applicable analyzer before running the first one. A JavaScript declaration at the repository root or one workspace covering every input relevant to that tool is authoritative: the battery runs that direct or hoisted binary. In a Yarn Plug'n'Play project, where `node_modules/.bin` is intentionally absent, it invokes the declared binary through Yarn with network access disabled. Multiple declarations or mixed declared and undeclared package scopes block until the analyzer is declared once at the repository root. Without a declaration, it may use an installed `PATH` command. It never resolves packages at runtime. Missing or failed analyzers block with exact remediation and rerun commands before any axis reviewer or verdict. Run `/code-ultrareview --preflight` to validate the current repo.
-
-| Tool | Axis | Source |
-| --- | --- | --- |
-| `knip` | Simplification (JS/TS dead code) | declared project (node_modules/PnP), else PATH; needs a covering `package.json` |
-| `jscpd` | Simplification (structural cross-language clones; default 15 lines / 100 tokens) | declared project (node_modules/PnP), else PATH |
-| `markdownlint-cli2` | Documentation (project-overridable structural lint; neutral line-length and compact-table base) | declared project (node_modules/PnP), else PATH |
-| `api-extractor` | Design/API (TS public surface) | declared project (node_modules/PnP), else PATH |
-| `lizard` | Simplification (cyclomatic complexity) | PATH |
-| `vulture` | Simplification (dead Python code) | PATH |
-| `semgrep` | Performance (bundled perf-rules only) | PATH |
-| `vale` | Documentation (prose lint) | native |
-| `oasdiff` | Design/API (OpenAPI breaking changes) | native |
-| `atlas` | Design/API (DB migration lint) | native |
-| `deadcode` | Simplification (Go unreachable) | native |
-| `gocyclo` | Simplification (Go complexity) | native |
-| `dupl` | Simplification (Go duplication) | native |
-| `cargo-machete` | Simplification (Rust unused deps) | native |
-
-Bundled Semgrep perf-rules (`references/perf-rules/`) route N+1 and sync-IO findings to the Performance axis.
-
-**Rules**
-
-- **Zero auto-install** — never runs `brew` / `cargo` / `go` / `pip` / `npm -g`; natives are installed explicitly.
-- **Atomic coverage** — a missing or failed applicable analyzer stops before axis review; fix the printed prerequisite and rerun. An analyzer that cannot apply to the scope is recorded as not applicable; the review continues.
-- **Cite precisely** — every finding carries `file:line`; instruction-rule findings quote the violated rule verbatim and name its source file.
-
-**Sources**
-
-- [anthropics/claude-plugins-official — code-review](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review) — verbatim 0/25/50/75/100 rubric, HIGH SIGNAL criteria, false-positive taxonomy, agent-assumption rule, parallel-reviewer + Haiku-validator pattern
-- [anthropics/claude-plugins-official — code-simplifier](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier) — Simplification axis precedent (nested ternaries forbidden, "fewer lines over readability" forbidden)
-- [Anthropic — Code Review docs](https://code.claude.com/docs/en/code-review) — Managed Code Review severity tiers (Important / Nit / Pre-existing) adopted in synthesis
-- [Anthropic — `/ultrareview` docs](https://code.claude.com/docs/en/ultrareview) — remote sandbox + multi-agent fleet + per-finding independent verification (the upstream this skill distinguishes itself from — in-session vs remote, distinct namespace)
-- [mattpocock/skills — improve-codebase-architecture](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture) — deletion test for shallow-module / wide-interface smells (Ousterhout deep modules) in the Design/API axis
 
 </details>
 
@@ -747,18 +654,6 @@ Companion repos install by `owner/repo` shorthand.
 ## Pipeline
 
 Each skill works standalone. When the referenced companion skills are installed, the optional handoffs below cover longer workflows without extra integration.
-
-### Building → Reviewing
-
-```
-/apex "<task>"                             implement and prove the change
-      |
-/code-ultrareview -s                       review the change (full strength, report-only)
-      |
-/apex <abs code-ultrareview path>          fix the findings
-```
-
-Run `/code-ultrareview` after any change for a full-strength fresh-eyes pass before committing.
 
 ### Design → Develop
 

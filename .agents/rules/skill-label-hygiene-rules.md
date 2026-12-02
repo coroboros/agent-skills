@@ -27,7 +27,6 @@ Writing rules (`skill-prose-rules.md`) govern *style* — front-load verbs, no m
 
 The sync script reads this list:
 
-- code-ultrareview
 - frontend-dev
 - award-design
 
