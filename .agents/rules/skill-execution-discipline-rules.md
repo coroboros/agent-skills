@@ -1,6 +1,6 @@
 # Skill Execution-Discipline Rules
 
-Canonical block embedded verbatim in every skill that writes, edits, or proposes code. Each skill carries its own copy so the rule travels on independent install (plugins cannot reference files outside their own directory). The `tests/_meta/test_skill_writing_rules.py` test enforces byte-level parity across declared skills; the `scripts/sync_writing_rules.py` script propagates canonical changes.
+Canonical block embedded verbatim in every skill that writes, edits, or proposes code. Each skill carries its own copy so the rule travels on independent install (plugins cannot reference files outside their own directory). The `scripts/sync_writing_rules.py` script propagates canonical changes.
 
 ## Canonical block
 
@@ -25,37 +25,26 @@ Writing rules (`skill-prose-rules.md`) govern *style* of the prose a skill emits
 
 ## Declared execution-discipline skills
 
-The sync script and the parity test read this list:
+The sync script reads this list:
 
-- apex
-- ultrapex
 - award-design
-- code-ultrareview
 - frontend-dev
-- oneshot
 
-Scope rule — skills that write, edit, or propose code (implementation, review, applied fixes). Skills whose primary output is a per-project content artifact (BRAND-VOICE.md, CLAUDE.md, README.md, TRACK.md, agent config, a forge planning file) or a short tooling status report are deliberately excluded. award-design directs the design, proposes technical implementation in its build ladder and reviews the result; frontend-dev implements the chunks. The block applies to those technical proposals and reviews without making award-design the builder.
+Scope rule — skills that write, edit, or propose code (implementation, review, applied fixes). Skills whose primary output is a per-project content artifact (BRAND-VOICE.md, CLAUDE.md, README.md, TRACK.md, agent config) or a short tooling status report are deliberately excluded. award-design directs the design, proposes technical implementation in its build ladder and reviews the result; frontend-dev implements the chunks. The block applies to those technical proposals and reviews without making award-design the builder.
 
 ## Excluded skills (with reason)
 
-- forge — thinking-only; never implements. Overengineering is already governed by its three-tier Decide, source grounding by its triangulation discipline.
-- agent-creator — emits agent config (`.claude/agents/`), not code; the general-solution and investigate-before-claiming lines do not apply.
 - design-system — governs DESIGN.md tokens; tooling/status output, not code.
-- claude-md — emits CLAUDE.md (per-project content artifact), not code.
 - brand-voice — emits BRAND-VOICE.md (per-project content artifact), not code.
 - write-clear-readme — emits README.md (per-project content artifact), not code.
 - suno-produce — emits TRACK.md / ALBUM.md (per-project content artifact), not code.
-- scaffold — runs a fixed bootstrap and emits a short status report, not authored code.
-- markitdown — wraps a converter CLI and emits a short status report, not code.
-- download-media — wraps a downloader CLI and emits a short status report, not code.
 - notion — routes to MCP/CLI and emits a short status report, not code.
-- audio-loop — media tooling emitting short status reports, not code.
-- video-loop — media tooling emitting short status reports, not code.
 - humanize-en — text scrubber; different scope entirely.
+- apex: its steps state the same discipline (reuse first, smallest change, tests seen failing, scope kept), measured as a whole; the block would repeat it.
 
 ## Rules for skill authors
 
 - Insert the Canonical block (markers included) immediately after the SKILL.md H1 title. With the adversarial-verification, label-hygiene, and writing-rules blocks also present, the natural order — produced by `scripts/sync_writing_rules.py` — places adversarial-verification closest to H1, then execution-discipline, label-hygiene, writing-rules.
-- The HTML-comment markers must remain unchanged — they are the extraction contract for `scripts/sync_writing_rules.py` and `tests/_meta/test_skill_writing_rules.py`.
-- Never inject personal paths or brand-voice paths into the canonical block — `tests/_meta/test_skill_writing_rules.py` privacy assertions block it.
+- The HTML-comment markers must remain unchanged — they are the extraction contract for `scripts/sync_writing_rules.py`.
+- Never inject personal paths or brand-voice paths into the canonical block.
 - Run `scripts/sync_writing_rules.py` after editing this file to propagate changes.

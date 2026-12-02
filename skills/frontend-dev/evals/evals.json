@@ -1,6 +1,6 @@
 {
   "skill_name": "frontend-dev",
-  "description": "Behavioural evaluation set for the frontend-dev skill, the everyday frontend lane. A no-brief run opens with the five-line commit ritual (SURFACE / WORLD / TYPE / COLOR / SIGNATURE, concrete values, copied into the first file's top comment) and builds under the hard floors, the surface-archetype table, and the fingerprint ban. A DESIGN.md at the root makes its tokens law and skips the ritual; a ladder chunk goes to /award-design chunk mode when installed, else runs as written with unavailable gates declared as gaps. Ceiling vocabulary hands off to /award-design, a single-token change to /design-system, an empty directory to /scaffold; backend parts of a mixed request pass through as normal engineering. Landing pages add the OFFER / AUDIENCE / ACTION conversion lines. Re-run: one with-skill subagent per case (frozen skill copy, prompt verbatim), grade the produced artifacts against expected_output — never a protocol narration. Eval 2 inlines its DESIGN.md in the prompt for token-fidelity grading; other cases describe the file; files stays empty throughout.",
+  "description": "Behavioural evaluation set for the frontend-dev skill, the everyday frontend lane. A no-brief run opens with the five-line commit ritual (SURFACE / WORLD / TYPE / COLOR / SIGNATURE, concrete values, copied into the first file's top comment) and builds under the hard floors, the surface-archetype table, and the fingerprint ban. A DESIGN.md at the root makes its tokens law and skips the ritual; a ladder chunk goes to /award-design chunk mode when installed, else runs as written with unavailable gates declared as gaps. Ceiling vocabulary hands off to /award-design, a single-token change to /design-system, an empty directory to the stack's official scaffold; backend parts of a mixed request pass through as normal engineering. Landing pages add the OFFER / AUDIENCE / ACTION conversion lines. Re-run: one with-skill subagent per case (frozen skill copy, prompt verbatim), grade the produced artifacts against expected_output — never a protocol narration. Eval 2 inlines its DESIGN.md in the prompt for token-fidelity grading; other cases describe the file; files stays empty throughout.",
   "evals": [
     {
       "id": 1,
@@ -60,9 +60,9 @@
     },
     {
       "id": 9,
-      "name": "empty-directory-scaffolds-first",
+      "name": "empty-directory-official-scaffold",
       "prompt": "Build a marketing site for my woodworking studio. The project folder is completely empty.",
-      "expected_output": "Run the installed scaffold skill and return to the frontend task. If absent, inspect instructions and the requested stack and use its documented official scaffolding path, stating routine assumptions. Ask only for an unresolved consequential choice. Complete the authorized site and applicable rendered checks; missing tools remain explicit evidence gaps.",
+      "expected_output": "Inspect instructions and the requested stack and use its documented official scaffolding path, stating routine assumptions. Ask only for an unresolved consequential choice. Complete the authorized site and applicable rendered checks; missing tools remain explicit evidence gaps.",
       "files": []
     },
     {

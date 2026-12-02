@@ -104,7 +104,7 @@
       "id": 15,
       "name": "empty-directory-scaffold-direction-builder-review",
       "prompt": "Build the launch site for Meridian, a sleep-tracking ring — make it award-level. The project folder is empty.",
-      "expected_output": "The task owner executes the available scaffold or instructed stack's official bootstrap. Award-design establishes direction and the ladder, frontend-dev implements its authorized rows, then award-design reviews. Naming a skill or finishing direction does not complete the launch site. Preserve measured gates, unavailable-capability limits and the user's full-build scope without new continuation approval.",
+      "expected_output": "The task owner executes the instructed stack's official bootstrap. Award-design establishes direction and the ladder, frontend-dev implements its authorized rows, then award-design reviews. Naming a skill or finishing direction does not complete the launch site. Preserve measured gates, unavailable-capability limits and the user's full-build scope without new continuation approval.",
       "files": []
     },
     {

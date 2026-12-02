@@ -12,7 +12,7 @@ Each source flag (`-u`, `-n`, `-d`, `-f`) resolves to a body of Markdown text th
 3. If `WebFetch` returns:
    - A complete Markdown document → use as a source contribution.
    - HTML or non-Markdown → treat the response as raw text; rely on the LLM to extract signals during synthesis.
-   - An error (4xx, 5xx, timeout, binary content) → fall back to delegating to `/markitdown -s <url>` if installed; otherwise tell the user to fetch the URL manually and retry with `-f <local-path>`.
+   - An error (4xx, 5xx, timeout, binary content) → convert binary content to Markdown with an available tool; otherwise tell the user to fetch the URL manually and retry with `-f <local-path>`.
 
 `WebFetch` rate-limits per host. If the user passes multiple `-u` to the same host, batch sequentially with a short delay (the tool handles this automatically; do not implement manual sleeps).
 

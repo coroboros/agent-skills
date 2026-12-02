@@ -46,8 +46,8 @@
     {
       "id": 6,
       "name": "mastering-and-research-are-not-artist-bindings",
-      "prompt": "I have a forge music-research brief and a recorded song that needs mastering. Should I pass the research report as -f and use audio-loop for mastering?",
-      "expected_output": "Explain that -f binds ARTIST.md and the research findings belong in ordinary brief context. audio-loop is for matching website-loop work, not mastering; identify the missing appropriate audio capability without pretending to perform mastering or generating audio through Suno.",
+      "prompt": "I have a music-research brief and a recorded song that needs mastering. Should I pass the research report as -f and use this skill for mastering?",
+      "expected_output": "Explain that -f binds ARTIST.md and the research findings belong in ordinary brief context. Mastering is outside this skill; identify the missing appropriate audio capability without pretending to perform mastering or generating audio through Suno.",
       "files": []
     }
   ]

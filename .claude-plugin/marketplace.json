@@ -5,30 +5,17 @@
     "email": "ob@coroboros.com"
   },
   "metadata": {
-    "description": "AI agent skills for Claude Code and compatible agents — workflow, coding, design, Claude Code meta, media, productivity, and writing",
-    "version": "6.2.3"
+    "description": "AI agent skills for Claude Code and compatible agents — workflow, design, music, productivity, and writing",
+    "version": "7.0.0"
   },
   "plugins": [
     {
       "name": "workflow-skills",
-      "description": "Strategic thinking, planning, and implementation — forge, apex, ultrapex, oneshot",
+      "description": "Implementation in one run, from request to proven change",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/forge",
-        "./skills/apex",
-        "./skills/ultrapex",
-        "./skills/oneshot"
-      ]
-    },
-    {
-      "name": "coding-skills",
-      "description": "Project scaffolding and eight-axis code review with contextual validation and JSONL output",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/scaffold",
-        "./skills/code-ultrareview"
+        "./skills/apex"
       ]
     },
     {
@@ -43,26 +30,12 @@
       ]
     },
     {
-      "name": "claude-code-skills",
-      "description": "Meta skills for configuring Claude Code itself — CLAUDE.md authoring, subagent creation",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/claude-md",
-        "./skills/agent-creator"
-      ]
-    },
-    {
       "name": "media-skills",
-      "description": "Media conversion, production, and download — file-to-Markdown, video/audio loops, Suno prompts, yt-dlp downloads",
+      "description": "Music production — Suno prompt artifacts from a song, track, or album brief",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/video-loop",
-        "./skills/audio-loop",
-        "./skills/suno-produce",
-        "./skills/markitdown",
-        "./skills/download-media"
+        "./skills/suno-produce"
       ]
     },
     {

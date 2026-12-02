@@ -92,7 +92,7 @@ Sources are combinable — pass any number of `-u`, `-n`, `-d`, `-f`. The skill 
 
 | Flag | Source | Mechanism |
 |------|--------|-----------|
-| `-u <url>` | URL | `WebFetch` (or your harness's web-fetch tool) direct → fallback `/markitdown -s <url>` if binary/error |
+| `-u <url>` | URL | `WebFetch` (or your harness's web-fetch tool) direct → if binary or an error, convert it to Markdown with an available tool |
 | `-n <id\|url>` | Notion page | Notion MCP fetch tool (page + linked sub-pages, depth 1) — no MCP: export to Markdown and use `-d` |
 | `-d <dir>` | Folder of MD/MDX | `Glob <dir>/**/*.md` → aggregate |
 | `-f <file>` | Single MD/MDX/TXT | `Read` direct |
@@ -187,7 +187,7 @@ The default workflow exists to avoid silent state-modifying actions. Every write
 ## When to defer to another skill
 
 - **Apply the voice on a prose draft** → `/humanize-en -f BRAND-VOICE.md <draft>`. This skill never humanises.
-- **Convert a non-Markdown source to MD first** → `/markitdown -s <source>`, then `/brand-voice extract -f <markitdown-output>`.
+- **Convert a non-Markdown source to MD first** with an available tool, then `/brand-voice extract -f <converted.md>`.
 - **Extract design tokens, not voice** → `/award-design` and `/design-system`. Brand voice is prose; brand visuals are tokens. Different docs, different lifecycles.
 
 ## Reference

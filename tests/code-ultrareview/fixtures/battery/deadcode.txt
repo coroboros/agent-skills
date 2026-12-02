@@ -1,2 +1,0 @@
-src/main.go:42:5: unreachable func: unusedFn
-src/helper.go:10:1: unreachable func: anotherDead

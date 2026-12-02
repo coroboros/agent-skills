@@ -16,7 +16,7 @@ Sound is the riskiest layer on a site — wrong by default, off by default. Earn
 |------|---------|-----|
 | UI micro-sounds (hover, click, toggle, send) | **Howler.js** | One audio sprite = one decode, one network request; sprite keys map to cues; cross-browser unlock and a global mute built in |
 | Generative ambient bed (evolving pad, drone, texture) | **Tone.js** | Synthesizes the bed — no large loop file; `Tone.Loop` + transport drive slow evolution; per-node gain |
-| Fixed ambient loop from a real recording (wind, room tone, vinyl crackle) | raw Web Audio — see `audio-loop` skill | Gapless `AudioBufferSourceNode{loop:true}`; that skill owns the encode + drop-in snippet |
+| Fixed ambient loop from a real recording (wind, room tone, vinyl crackle) | raw Web Audio | Gapless `AudioBufferSourceNode{loop:true}` |
 
 Pick one per layer. Howler for discrete cues, Tone for a living bed; never both for the same sound.
 
@@ -76,7 +76,7 @@ if (calm) soundOn = false;      // calm preference keeps it off
 
 - **Lazy-load and decode after the gesture, not on page load.** Howler: `preload: false`, then `sound.load()` on opt-in. Tone synthesizes — nothing to download.
 - **One sprite, one decode** for all UI cues — a single small file beats N requests and N decoders.
-- **Keep total audio payload small** — UI sprite under ~60KB, ambient loop (if a real file via `audio-loop`) under ~300KB. A generative Tone bed adds zero bytes.
+- **Keep total audio payload small** — UI sprite under ~60KB, ambient loop (if a real file) under ~300KB. A generative Tone bed adds zero bytes.
 - Build perpetual Tone nodes once; reuse. Disposing and recreating per interaction leaks and stutters.
 
 ```javascript
@@ -117,7 +117,6 @@ A default click on a watch site, or generic chimes on a brutalist one, is the au
 
 ## Cross-references
 
-- `audio-loop` skill — gapless loop from a real recording (the third row above), with the canonical raw Web Audio gesture-unlock snippet.
 - `../atmosphere-calibration.md` — the Motion score sets how present and active the bed should be.
 - `../design-md-anatomy.md` — where the sound palette lives in the brief; record tone/material/register alongside motion.
 - Audio failure modes pinned by this file: autoplay without a user gesture, stock cue packs, information carried by sound alone — each is stop-and-fix.
